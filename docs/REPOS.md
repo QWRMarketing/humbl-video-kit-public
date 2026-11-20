@@ -31,6 +31,11 @@ Our own notes on all of them, filtered for 9:16 docu reels, are `docs/research/D
 | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | motion references, **reference only** | docs are CC BY-NC (non-commercial) | clone |
 | [ui-layouts/cursify](https://github.com/ui-layouts/cursify) | cursor effects, **look only** | no licence file: do not copy anything | clone |
 
+The director workflow we follow is [SallyRS/video-director](https://github.com/SallyRS/video-director) (the owner's pick, 20 Nov 2026):
+brief and script first, 2 to 3 direction options as still frames, a storyboard to pin notes on, a motion spec with a named move,
+timing and easing for every change, then render checks. Its build step assumes HyperFrames; we build with the motionmaxxing
+runtime and Kino instead, and keep its planning steps.
+
 ## How the taste layer is used
 
 1. Before any new look or motion piece, read `docs/research/DIGEST.md` (rules cited to the repos above) and
