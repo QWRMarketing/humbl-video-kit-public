@@ -11,6 +11,8 @@ captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid
 | `cutout-on-stage.html` | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
 | `framed-print.html` | names a place, an era, a moment | one photo (optionally a second that slides in underneath) |
 | `document-highlight.html` | says a number or a claim | the **real** document as an image, and where the figure is on it |
+| `tile-grid.html` | reads out a list (companies, products, people) and then singles one out | one image per name (`prints` for photos, `cards` for official logos) |
+| `flash-sting.html` | needs a 1 to 2 s hook or turn, **once per film** | 4 to 8 stills; each gets a hard black-and-white, Azure halftone or window look |
 
 They come from the owner's references (`docs/references/owner_refs_2026-11-20.md`): prints, white-outline cut-outs and marked
 documents, in our colours (Azure highlighter, not yellow).
@@ -36,6 +38,8 @@ node skills\motionmaxxing\scripts\render.mjs templates\motion\cutout-on-stage.ht
 - One thing drifts while the frame holds (the ground, or the picture inside the print, or the push on the document).
 - Photos print in black and white unless it is a present-day shot (`colour: true`).
 - The marked figure on a document must be readable on a phone: raise `docW` until the text is at least 4 % of the frame height.
+- The tile grid keeps the caption band empty on purpose: tiles sit above and below it. Do not add a middle row.
+- The sting is the only place fast flashes are allowed. Never run two, and cut out of it on a word.
 - A bare dark stage reads as empty: give `cutout-on-stage` a still of the real place as its ground.
 - On a light paper ground, use the caption kit's `dark` style or the template's shade so the caption reads.
 

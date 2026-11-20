@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: flash-cut sting</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="./kit.css">
+</head><body>
+<div id="main"></div>
+<script src="../../skills/motionmaxxing/runtime/vendor/gsap.min.js"></script>
+<script src="../../skills/motionmaxxing/runtime/motion.js"></script>
+<script src="./kit.js"></script>
+<script>
+/* FLASH-CUT STING. One to two seconds of very fast cuts for a hook: hard black-and-white frames, Azure halftone frames, and a
+   small photo window on a giant-dot ground. Use it ONCE per film, on the hook or the turn, and cut out of it on a word.
+   Edit CFG only. `hold` is in frames (2 to 4 reads as a flash; give the last shot 6 or more so the eye lands). */
+const CFG = {
+  shots: [                          // look: 'threshold' | 'halftone' | 'window' | 'plain'
+    { src: './demo/tiles/t1.jpg', look: 'threshold', hold: 3 },
+    { src: './demo/tiles/t2.jpg', look: 'halftone', hold: 3 },
+    { src: './demo/tiles/t4.jpg', look: 'window', hold: 4 },
+    { src: './demo/tiles/t3.jpg', look: 'threshold', hold: 2 },
+    { src: './demo/tiles/t5.jpg', look: 'halftone', hold: 3 },
+    { src: './demo/tiles/t6.jpg', look: 'plain', hold: 3 },
+    { src: './demo/tiles/t2.jpg', look: 'window', hold: 4 },
+    { src: './demo/tiles/t1.jpg', look: 'halftone', hold: 8 },   // the landing frame: hold it
+  ],
+  cell: 22,                         // halftone dot spacing in px (the 'window' ground uses three times this)
+};
+
+const halftone = (src, cell) => `<div class="ht-wrap"><div class="ht" style="--cell:${cell}px"><div class="dots"></div><img class="fill" src="${src}"></div></div><div class="ht-tint"></div>`;
+const WIN = [[110, 420, 430, 540], [560, 980, 400, 500], [170, 1010, 440, 560], [520, 360, 420, 520]];   // x, y, w, h: never centred
+let t0 = 0;
+const shots = CFG.shots.map((s, i) => { const o = { ...s, i, from: t0 }; t0 += s.hold; return o; });
+const total = t0;
+document.getElementById('main').innerHTML = shots.map(s => {
+  const w = WIN[s.i % WIN.length];
+  const inner = s.look === 'threshold' ? `<img class="fill" src="${s.src}">`
+    : s.look === 'halftone' ? halftone(s.src, CFG.cell)
+    : s.look === 'window' ? halftone(s.src, CFG.cell * 3) + `<div class="win" style="left:${w[0]}px;top:${w[1]}px;width:${w[2]}px;height:${w[3]}px"><img src="${s.src}"></div>`
+    : `<img class="fill" src="${s.src}" style="filter:grayscale(1) contrast(1.1)">`;
+  return `<div class="sc${s.look === 'threshold' ? ' thr' : ''}" id="s${s.i}"><div class="L" id="si${s.i}" style="inset:0">${inner}</div></div>`;
+}).join('') + Kit.grain() + Kit.guide();
+
+const M = Kit.film(total);
+shots.forEach(s => {
+  M.show('#s' + s.i, s.from, s.from + s.hold);
+  // every shot is already moving when it appears: alternate a punch-in and a pull-back, from slightly different sizes
+  const a = s.i % 2 ? 1.14 : 1.0, b = s.i % 2 ? 1.04 : 1.10 + (s.i % 3) * .02;
+  M.kf('#si' + s.i, 'scale', [[s.from, a], [s.from + s.hold, b, 'cruise']]);
+});
+window.__ready = Motion.loaded();
+</script></body></html>

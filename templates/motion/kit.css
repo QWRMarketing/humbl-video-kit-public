@@ -53,3 +53,27 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .guide .band { top: 44%; height: 10%; background: rgba(46,134,255,.22); border: 2px dashed rgba(46,134,255,.8); }
 .guide .top { top: 0; height: 20%; background: rgba(255,60,60,.14); }
 .guide .bot { bottom: 0; height: 20%; background: rgba(255,60,60,.14); }
+
+/* tile grid: prints (slightly rotated photos) or cards (straight, for logos and UI) above and below the caption band */
+.tile { position: absolute; }
+.tile .in { position: absolute; inset: 0; background: #FBFBF9; padding: 10px; box-shadow: 8px 12px 26px rgba(0,0,0,.5), 1px 2px 5px rgba(0,0,0,.3); }
+.tile .in img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
+.tile.card .in { padding: 0; border-radius: 14px; overflow: hidden; background: #fff; }
+.tile.card .in img { object-fit: contain; filter: none; padding: 9%; }
+.tile .mark { position: absolute; inset: -9px; border: 6px solid var(--azure); opacity: 0; }
+.tile.card .mark { border-radius: 20px; }
+
+/* flash-cut sting looks */
+.sc { position: absolute; inset: 0; overflow: hidden; background: #06070B; }
+.sc .fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thr { background: #fff; }
+.thr .fill { filter: grayscale(1) contrast(3.4) brightness(1.12); }
+/* real halftone in CSS: soft dot pattern + the (inverted) photo at 50 %, hard threshold, inverted, tinted Azure = Azure dots on ink,
+   bigger where the photo is brighter */
+.ht-wrap { position: absolute; inset: 0; filter: invert(1); }
+.ht { position: absolute; inset: 0; background: #fff; overflow: hidden; filter: grayscale(1) contrast(60); }
+.ht .dots { position: absolute; inset: -50%; background: radial-gradient(circle at center, #000 0%, #fff 72%) 0 0 / var(--cell, 22px) var(--cell, 22px); transform: rotate(45deg); }
+.ht .fill { filter: grayscale(1) invert(1) blur(2px) contrast(1.25); opacity: .5; }
+.ht-tint { position: absolute; inset: 0; background: var(--azure); mix-blend-mode: multiply; }
+.win { position: absolute; background: #FBFBF9; padding: 8px; box-shadow: 10px 14px 30px rgba(0,0,0,.6); }
+.win img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
