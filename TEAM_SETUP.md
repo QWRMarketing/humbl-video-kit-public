@@ -62,6 +62,18 @@ It reports, shot by shot, how a video was made, plus caption timing and style, c
 configured (`--no-vlm`), Claude Code does the visual review itself (`rea-video review`, then `apply-review`; see the skill).
 Put what recurs into `docs/references/`, not the reference videos themselves. `--no-stems` skips the heavy audio separation.
 
+## 4c. AI images through your own ChatGPT account (optional)
+
+```powershell
+npm i -g @openai/codex
+codex login                 # sign in with ChatGPT in the browser window (Plus or higher)
+codex features list         # image_generation must say true
+```
+
+Then, from Git Bash in the repo: `scripts/gpt_image.sh out/meter.png "a vintage brass electricity meter, three-quarter view" --transparent`.
+About 1 to 2 minutes per image. If it says a model "is not supported", your Codex config names an old model: the script passes a
+current one (`GPT_IMAGE_AGENT_MODEL`, default `gpt-6-luna`). Rules for what may be generated: `CLAUDE.md` 4b.
+
 ## 5. Render a Kino project
 
 The bridge `engine/tools/kino-founded-render.mjs` cuts each `<Shot>` window into a clip. It needs single-line `<Shot .../>` elements,

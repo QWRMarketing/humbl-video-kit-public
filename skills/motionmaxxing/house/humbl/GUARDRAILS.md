@@ -69,7 +69,9 @@ The questions:
 The owner opened AI images up so motion pieces can use characters, scenes and objects we could not photograph. This replaces the
 "real material only" ban in rule 7 **for generated characters, scenes, objects, illustrations, backgrounds and textures**.
 
-- **Allowed:** generate with GPT Image through the Artlist MCP, then cut out, treat and animate like any other material.
+- **Allowed:** generate with GPT Image, then cut out, treat and animate like any other material. Two routes: your own ChatGPT
+  account through the Codex CLI (`scripts/gpt_image.sh` in the team repo; no API key, uses your plan's limits), or the Artlist MCP
+  (uses Artlist credits: say the cost first).
 - **Never:** an AI image of a real, named person, or of a real event, place, document, product or logo shown as if it were real.
   Real people stay real photos and footage (cut-outs, halftone). Logos stay official files. Numbers stay real receipts.
 - **One look per film.** Write a one-line style for the film's characters and reuse one reference image, so every generated
