@@ -1,0 +1,27 @@
+# HUMBL video kit: house rules for Claude Code
+
+You are making humbl.voice reels (9:16, about 60 to 80 s). **Read `docs/STYLE_RULES.md` before any video task**: it holds the
+workflow, the look, and what we learned from each rejected and approved version. The hard rules, always:
+
+1. **Captions only.** The only on-screen text is the mid-frame caption (TeX Gyre Heros Bold + Instrument Serif Italic, white,
+   centred at 49 % of the height). Nothing in the top or bottom 20 %: no tags, labels, sources, chyrons. Sources go in the post caption.
+2. **Captions never move sideways.** Lay the whole phrase out from its first frame and fade each word in place (`Cap` in
+   `kino/film4/founded.tsx`). Never render only the words spoken so far.
+3. **One accent: HUMBL Azure `#2E86FF`.** No red-dominant frames. Official logos stay unrestyled.
+4. **Footage is the thing the voice names**, never a stand-in. No news-broadcast frames, channel logos, burned-in text, feature-film
+   scenes or AI imagery. 9:16 means vertical-native footage first; a landscape clip gets a tracked full-height pan, never a centre crop.
+5. **Motion looks hand-made.** About 10 to 15 s of motion per 65 s, always on real footage plates (blurred, darkened), never on a flat
+   page or black. Read `skills/motionmaxxing/house/humbl/GUARDRAILS.md` first.
+6. **Stock gate.** Entity sheet, 2 to 3 candidates per span, an independent judge scores them, the owner approves a board, and only then
+   do you build motion around any pick (`skills/stock-picker/SKILL.md`).
+7. **Split of work.** Claude Code: script and facts, voice and mix, captions, card motion, final render. Kino's agent: the cut, motion on
+   footage, sourcing. Humans: taste, through timeline comments in Kino (resolve each with a reply).
+8. **Cost.** Never call Kino `fal` or `reapi`, or any `generate_*` tool (Artlist, fal, seedance), unless the account owner says yes in
+   chat for that task. Kino agent credits are per-film approval.
+9. **Audio.** Lock the voice before picture. Music sits 10 to 19 dB under the voice. Master every mix: two-pass loudnorm to
+   **-14 LUFS / -1.5 dBTP**. Use only music and SFX you hold a licence for on the channel you post to.
+10. **Look at your output.** Step through stills at the caption band and read a contact sheet before saying a piece is done;
+    say what you checked and what you did not.
+
+Setup is in `TEAM_SETUP.md`. Skills live in `skills/` (copy them into `~/.claude/skills`). Never commit footage, renders, audio,
+`media_files.json` or any key.

@@ -1,0 +1,4 @@
+{"name":"humbl-reel","private":true,
+"scripts":{"studio":"remotion studio","render":"remotion render Reel"},
+"dependencies":{"react":"^18.3.1","react-dom":"^18.3.1","remotion":"4.0.535","@remotion/cli":"4.0.535","@remotion/google-fonts":"4.0.535"},
+"devDependencies":{"@types/react":"^18.3.3","typescript":"^5.5.3"}}

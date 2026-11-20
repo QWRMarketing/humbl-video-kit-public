@@ -1,0 +1,212 @@
+{
+ "tail": 0.3,
+ "captionSize": 44,
+ "music": "music.mp3",
+ "musicDb": -4.9,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "footage",
+   "src": "clips/hook_stage.mp4",
+   "focus": [
+    52,
+    50
+   ]
+  },
+  {
+   "at": 0.78,
+   "kind": "footage",
+   "src": "clips/hook_checkin.mp4",
+   "focus": [
+    52,
+    50
+   ]
+  },
+  {
+   "at": 1.42,
+   "kind": "footage",
+   "src": "clips/valuation_news.mp4",
+   "focus": [
+    62,
+    50
+   ]
+  },
+  {
+   "at": "L2",
+   "kind": "footage",
+   "src": "clips/crowley_recent.mp4",
+   "focus": [
+    63,
+    50
+   ]
+  },
+  {
+   "at": "L3",
+   "kind": "quote",
+   "bg": "black",
+   "calm": true,
+   "quote": {
+    "text": "The Foursquare acquisition was a $0 outcome for equity holders \u2013 $0 for preferred, $0 for common.",
+    "source": "Dennis Crowley, Oct 20, 2026",
+    "highlights": [
+     {
+      "text": "$0 outcome for equity holders",
+      "at": 6.0
+     }
+    ]
+   }
+  },
+  {
+   "at": "L4",
+   "kind": "footage",
+   "src": "clips/crowley_early.mp4",
+   "focus": [
+    38,
+    50
+   ]
+  },
+  {
+   "at": "L5",
+   "kind": "footage",
+   "src": "clips/checkin_crowd.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L6",
+   "kind": "footage",
+   "src": "clips/badges.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  },
+  {
+   "at": "L7",
+   "kind": "footage",
+   "src": "clips/crowley_interview.mp4",
+   "focus": [
+    24,
+    50
+   ]
+  },
+  {
+   "at": "L9",
+   "kind": "footage",
+   "src": "clips/funding_news.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L10",
+   "kind": "footage",
+   "src": "clips/location_map.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L12",
+   "kind": "footage",
+   "src": "clips/cityguide.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  },
+  {
+   "at": "L13",
+   "kind": "footage",
+   "src": "clips/swarm.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L14",
+   "kind": "band",
+   "src": "clips/pivot_cnbc.mp4",
+   "aspect": 1.7763,
+   "bg": "black",
+   "calm": true,
+   "captionY": 0.7
+  },
+  {
+   "at": "L15",
+   "kind": "band",
+   "src": "clips/revenue_news.mp4",
+   "aspect": 1.7763,
+   "bg": "black",
+   "calm": true,
+   "captionY": 0.7
+  },
+  {
+   "at": "L17",
+   "kind": "footage",
+   "src": "clips/infillion_scroll.mp4"
+  },
+  {
+   "at": "L19",
+   "kind": "quote",
+   "bg": "black",
+   "calm": true,
+   "quote": {
+    "text": "Last month, advertising company Infillion acquired location-data platform Foursquare, a once popular social network, at an undisclosed value.",
+    "source": "TechCrunch, Oct 21, 2026",
+    "highlights": [
+     {
+      "text": "at an undisclosed value",
+      "at": 33.11
+     }
+    ]
+   }
+  },
+  {
+   "at": "L20",
+   "kind": "footage",
+   "src": "clips/crowley_post_scroll.mp4"
+  },
+  {
+   "at": "L22",
+   "kind": "footage",
+   "src": "clips/timeline_office.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  },
+  {
+   "at": "L24",
+   "kind": "footage",
+   "src": "clips/ideas_spread.mp4",
+   "focus": [
+    60,
+    50
+   ]
+  },
+  {
+   "at": "L26",
+   "kind": "footage",
+   "src": "clips/data_flow.mp4",
+   "focus": [
+    55,
+    50
+   ]
+  },
+  {
+   "at": "L27",
+   "kind": "footage",
+   "src": "clips/end_map.mp4",
+   "focus": [
+    68,
+    50
+   ]
+  }
+ ]
+}

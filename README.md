@@ -1,42 +1,34 @@
 # HUMBL video kit
 
-How we make the humbl.voice reels: a house style (colour-graded real footage, mid-frame captions, a few hand-built
-motion pieces in HUMBL Azure), the Film 4 "Metered" pipeline that proves it, and the rules and tools so anyone on the
-team can make the next one the same way. **Footage, renders and licensed audio are not in this repo** (see `TEAM_SETUP.md`).
+Everything needed to make humbl.voice reels in one consistent house style: colour-graded real footage, mid-frame captions, a few
+hand-built motion pieces in HUMBL Azure, clean mastered audio. It holds the rules, the skills, the render engine, the Film 4
+"Metered" pipeline that proves it, and the tools we use to listen to and score audio.
 
-## How the work is split
+**Start here:** `TEAM_SETUP.md` to install, then open Claude Code in this folder. `CLAUDE.md` loads automatically with the hard rules;
+`docs/STYLE_RULES.md` has the workflow and the reasons behind each rule.
 
-| Who | Owns |
-|---|---|
-| **Claude Code** | script and facts, voice and mix (and mastering), captions, card motion, the final render |
-| **Kino agent** | the cut, motion on footage matched to the reference films, sourcing specific stock |
-| **You** | taste: leave comments on the timeline in Kino; they are the source of truth for what to change |
+Footage, renders and licensed audio are **not** in the repo (see "What you bring" in `docs/STYLE_RULES.md`).
 
-## House rules (hard ones first)
-
-1. **Captions only.** The only text on screen is the caption system (Heros bold + Instrument Serif italic, white, centred at
-   49 % of the height). **No text in the top or bottom 20 %**: no tags, labels, sources or chyrons.
-2. **Captions must not move.** Lay the whole phrase out from its first frame and fade each word in place
-   (`Cap` in `kino/film4/founded.tsx`). A line that re-centres as words arrive reads as a glitch.
-3. **Colour:** HUMBL Azure `#2E86FF` is the one accent. No red-dominant frames.
-4. **Motion looks hand-made, not AI-made.** About 10 to 15 s of motion in a 65 s film, always on real footage plates (blurred,
-   darkened), never on a flat page. Guardrails: `skills/motionmaxxing-house/house/humbl/GUARDRAILS.md`.
-5. **Footage:** the thing the voice names, not a stand-in. Official and creator clips are fine; **no news-broadcast frames,
-   channel logos or burned-in text, no feature-film scenes, no AI-generated imagery.** Stock rules: `skills/stock-picker/SKILL.md`.
-6. **Cost:** never run Kino `fal` or `reapi` (they charge the owner). No Artlist *generation* without the owner's yes.
-7. **Audio:** voice is locked before picture; music sits 10 to 19 dB under it; master every mix to **-14 LUFS, -1.5 dBTP**
-   with two-pass loudnorm. Use only music you hold a licence for on the channel you post to.
-
-## What is here
+## Layout
 
 | Path | What |
 |---|---|
-| `kino/film4/` | the Film 4 composition (`App.tsx`, the caption/grade kit `founded.tsx`, `style.ts`) and the plan notes Kino and Claude Code wrote |
-| `noir/film4/` | script versions, fact check, judge notes, audio processing and mix scripts, the motion pieces (`blocks/hook`, `blocks/metered`, `blocks/b24`, `blocks/m56`) |
-| `noir/FRAMEWORK.md`, `noir/tools/halftone.py` | the motion framework and the halftone cut-out tool |
-| `engine/tools/kino-founded-render.mjs` | renders a Kino project to mp4 locally |
-| `skills/` | our additions to the `motionmaxxing` skill, and the `stock-picker` skill |
-| `styles/FOUNDED_STYLE.md` | measurements of the @founded reels we match |
-| `noir/film4/RESUME_v2.md` | where Film 4 stands and how to render v2 |
+| `CLAUDE.md`, `docs/STYLE_RULES.md` | the rules and the editing workflow |
+| `skills/` | full copies of the skills we use; copy them to `~/.claude/skills` |
+| `skills/motionmaxxing` | motion-graphics skill (upstream Apache-2.0) **with our house pack**: `house/humbl/GUARDRAILS.md` |
+| `skills/stock-picker`, `docu-reel`, `humbl-voice-videos`, `anticipation-script-humbl-voice` | our stock rules, the Metromedia/Edo engine skill, the humbl.voice video and script skills |
+| `skills/music-production`, `earshot`, `real-sound` | write music as notes, listen to and critique audio, build soundtracks from real recordings |
+| `engine/` | Remotion render engine, templates, tools (incl. the Kino to mp4 bridge, Artlist stock MCP), CC0 textures and icons |
+| `edo/` | the Edo reel machine: its skills, house guide, tooling (text only, no reels) |
+| `kino/film4/` | the Film 4 composition, the caption/grade kit `founded.tsx`, and the plan notes |
+| `noir/film4/` | Film 4 scripts, fact check, voice and mix scripts, the motion pieces (`blocks/`) |
+| `styles/`, `study/` | measurements of the reference reels and the research behind our stock rules |
+| `assets/fonts/` | the caption fonts we may redistribute (`FONTS.md`) |
+| `.mcp.json.example` | Kino and Artlist MCP template (no secrets) |
+| `THIRD_PARTY.md` | where each outside tool comes from and its licence |
 
-Start with `TEAM_SETUP.md`.
+## The idea in one paragraph
+
+Claude Code writes the script, the voice, the captions and the card motion; Kino's agent does the cut and finds footage; people give
+taste through timeline comments. Stock is always the exact thing the voice names, text is captions only, motion is rare and
+hand-made, audio is mastered to -14 LUFS. Film 4 shows all of it end to end.

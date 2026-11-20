@@ -22,3 +22,11 @@ node_modules/
 .runtime/
 __pycache__/
 *.backup.tsx.txt
+
+# images that ship inside vendored skills and the CC0 kit are wanted
+!skills/**/*.png
+!skills/**/*.jpg
+!skills/**/*.jpeg
+!skills/**/*.gif
+!engine/kit/**/*.jpg
+!engine/kit/**/*.png

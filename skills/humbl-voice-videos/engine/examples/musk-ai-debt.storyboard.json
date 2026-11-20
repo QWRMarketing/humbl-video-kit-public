@@ -1,0 +1,226 @@
+{
+ "tail": 0.3,
+ "shots": [
+  {
+   "at": 0,
+   "kind": "footage",
+   "src": "clips/musk_hook.mp4",
+   "calm": true,
+   "captionY": 0.78,
+   "title": [
+    {
+     "text": "Musk's AI debt warning",
+     "at": 0,
+     "size": 84
+    }
+   ],
+   "focus": [
+    55,
+    50
+   ]
+  },
+  {
+   "at": "L3",
+   "kind": "quote",
+   "bg": "black",
+   "calm": true,
+   "quote": {
+    "text": "As of the past few weeks, debt markets have almost entirely shut off access to money for any company that doesn't have substantial revenue independent of AI data centers.",
+    "source": "Elon Musk on X, Oct 25, 2026",
+    "highlights": [
+     {
+      "text": "almost entirely shut off access to money",
+      "at": 5.88
+     }
+    ]
+   }
+  },
+  {
+   "at": "L5",
+   "kind": "footage",
+   "src": "clips/dc_construction.mp4",
+   "focus": [
+    35,
+    50
+   ]
+  },
+  {
+   "at": "L7",
+   "kind": "band",
+   "src": "clips/coreweave_bell.mp4",
+   "aspect": 1.7763,
+   "bg": "black",
+   "calm": true,
+   "captionY": 0.7
+  },
+  {
+   "at": "L8",
+   "kind": "footage",
+   "src": "clips/goldman.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L8:w2",
+   "kind": "footage",
+   "src": "clips/jensen_stage.mp4",
+   "focus": [
+    30,
+    50
+   ]
+  },
+  {
+   "at": "L9",
+   "kind": "footage",
+   "src": "clips/data_hall.mp4",
+   "focus": [
+    42,
+    50
+   ]
+  },
+  {
+   "at": "L10",
+   "kind": "band",
+   "src": "clips/loan_news.mp4",
+   "aspect": 1.7763,
+   "bg": "black",
+   "calm": true,
+   "captionY": 0.7
+  },
+  {
+   "at": "L11",
+   "kind": "footage",
+   "src": "clips/dc_aerial.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  },
+  {
+   "at": "L12",
+   "kind": "footage",
+   "src": "clips/elon_stage.mp4",
+   "focus": [
+    40,
+    50
+   ]
+  },
+  {
+   "at": "L13",
+   "kind": "footage",
+   "src": "clips/spacex_hq.mp4",
+   "focus": [
+    18,
+    50
+   ]
+  },
+  {
+   "at": "L14",
+   "kind": "quote",
+   "bg": "black",
+   "calm": true,
+   "quote": {
+    "text": "SpaceX closed $40B of debt for GPUs, but we're investment grade and have Starlink & launch revenue.",
+    "source": "Elon Musk on X, Oct 25, 2026",
+    "highlights": [
+     {
+      "text": "closed $40B of debt for GPUs",
+      "at": 24.33
+     }
+    ]
+   }
+  },
+  {
+   "at": "L16",
+   "kind": "footage",
+   "src": "clips/spacex_factory.mp4",
+   "focus": [
+    57,
+    50
+   ]
+  },
+  {
+   "at": "L17",
+   "kind": "footage",
+   "src": "clips/starlink.mp4",
+   "focus": [
+    55,
+    50
+   ]
+  },
+  {
+   "at": "L18",
+   "kind": "footage",
+   "src": "clips/falcon_launch.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L19",
+   "kind": "footage",
+   "src": "clips/elon_event.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L21",
+   "kind": "footage",
+   "src": "clips/nasdaq_floor.mp4",
+   "focus": [
+    38,
+    50
+   ]
+  },
+  {
+   "at": "L23",
+   "kind": "band",
+   "src": "clips/neocloud_news.mp4",
+   "aspect": 1.7763,
+   "bg": "black",
+   "calm": true,
+   "captionY": 0.7
+  },
+  {
+   "at": "L25",
+   "kind": "footage",
+   "src": "clips/people_ai.mp4",
+   "focus": [
+    16,
+    50
+   ]
+  },
+  {
+   "at": "L26",
+   "kind": "footage",
+   "src": "clips/dotcom_crash.mp4",
+   "focus": [
+    50,
+    50
+   ]
+  },
+  {
+   "at": "L28",
+   "kind": "footage",
+   "src": "clips/altman_stage.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  },
+  {
+   "at": "L30",
+   "kind": "footage",
+   "src": "clips/elon_talk.mp4",
+   "focus": [
+    45,
+    50
+   ]
+  }
+ ]
+}

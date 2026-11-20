@@ -1,0 +1,8 @@
+{
+  "_note": "Copy to .mcp.json (project) or merge into your Claude Code MCP config. No secrets live here: Artlist asks you to sign in with your own account; Kino runs inside your own Kino desktop app (open the team project first). Do NOT add fal-ai or any generation server: generation is paid and banned by our rules.",
+  "mcpServers": {
+    "kino": { "type": "http", "url": "http://127.0.0.1:45680/mcp" },
+    "artlist": { "type": "http", "url": "https://mcp.artlist.io/mcp" },
+    "artlist-stock": { "command": "node", "args": ["engine/tools/artlist-mcp/server.mjs"] }
+  }
+}
