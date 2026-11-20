@@ -39,7 +39,12 @@ copy_tree "$SK/voice-and-captions" "$OUT/skills/voice-and-captions"
 copy_tree "C:/Users/Asus/tools/skills-src/image-prompt-builder" "$OUT/skills/image-prompt-builder"   # the owner's prompt formula skill
 rm -rf "$OUT/skills-optional"; mkdir -p "$OUT/skills-optional"
 copy_text "$RS/design-taste/skills" "$OUT/skills-optional/design-taste"; cp "$RS/design-taste/LICENSE" "$OUT/skills-optional/design-taste/"
-mkdir -p "$OUT/docs/research" && cp "$RS/DIGEST.md" "$RS/DIGEST2.md" "$OUT/docs/research/"   # upstream's demo videos (other brands' footage): not needed to run the skill
+mkdir -p "$OUT/docs/research" && cp "$RS/DIGEST.md" "$RS/DIGEST2.md" "$OUT/docs/research/"
+# the house motion skill: our SKILL.md and taste guide, bundled with the guardrails, digests and owner references it reads
+HM="$OUT/skills/humbl-motion"; copy_tree "C:/Users/Asus/tools/skills-src/humbl-motion" "$HM"
+cp "$SK/motionmaxxing/house/humbl/GUARDRAILS.md" "$HM/references/guardrails.md"
+cp "$RS/DIGEST.md" "$HM/references/digest-video.md"; cp "$RS/DIGEST2.md" "$HM/references/digest-ui.md"
+cat "$OUT"/docs/references/owner_refs_*.md > "$HM/references/owner-refs.md" 2>/dev/null || true   # upstream's demo videos (other brands' footage): not needed to run the skill
 
 # 2. render engine (Remotion project, templates, tools, CC0 kit). No footage, renders, previews or SFX audio.
 copy_tree "$SRC/engine" "$OUT/engine" --exclude=./public --exclude=./out --exclude=./kprev --exclude=./kit/sfx --exclude=./kino-render/out

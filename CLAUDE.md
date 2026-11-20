@@ -28,8 +28,10 @@ workflow, the look, and what we learned from each rejected and approved version.
 10. **Look at your output.** Step through stills at the caption band and read a contact sheet before saying a piece is done;
     say what you checked and what you did not.
 
-11. **Taste before pixels.** For any new look or motion piece: read `docs/research/DIGEST.md` and the guardrails, break outside
-    references down with `skills/rea-video`, and show 2 to 3 style frames for the owner to pick before animating (`docs/REPOS.md`).
+11. **Taste before pixels.** For any motion piece, use the `humbl-motion` skill (`skills/humbl-motion`): it picks the device from the
+    spoken line, shows 2 to 3 still options for a new look, builds from `templates/motion/`, and checks the result against the
+    guardrails and the taste distilled from the design repos (`docs/MOTION_TASTE.md`, `docs/REPOS.md`). Break outside references
+    down with `skills/rea-video` first.
 12. **Log the run.** Copy `docs/RUNLOG_TEMPLATE.md` to `docs/runs/<film>.md` and fill it in as you go (time per stage, rounds of
     changes, which rules were caught early or late). Write "not recorded" rather than guess.
 
