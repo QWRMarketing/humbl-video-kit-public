@@ -28,18 +28,19 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 .grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; }
 .grain svg { width: 100%; height: 100%; display: block; }
 
-/* a physical print: white border, soft shadow down-right (light from top-left) */
-.print { position: absolute; background: #FBFBF9; padding: 18px; box-shadow: 10px 16px 34px rgba(0,0,0,.42), 2px 3px 6px rgba(0,0,0,.30); }
+/* a physical print: a borderless photo with a soft shadow down-right (light from top-left). NO white border (owner, 20 Nov 2026:
+   white borders and outlines look AI-made) */
+.print { position: absolute; background: #111; padding: 0; box-shadow: 10px 16px 34px rgba(0,0,0,.42), 2px 3px 6px rgba(0,0,0,.30); }
 .print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06) brightness(.98); }
-.print.frame { padding: 26px; background: linear-gradient(135deg, #FFFFFF, #ECEBE6); }
+.print.frame { padding: 0; }   /* kept as a class so old configs still load; it no longer draws a border */
 
-/* a cut-out with a thin white outline (hex-style), standing on a stage */
+/* a cut-out standing on a stage. The white outline is OFF by default and should stay off (owner, 20 Nov 2026) */
 .cut { position: absolute; }
 .cut img { display: block; height: 100%; width: auto;
   filter: grayscale(1) contrast(1.05)
     drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
     drop-shadow(14px 18px 22px rgba(0,0,0,.55)); }
-.cut.plain img { filter: drop-shadow(14px 18px 22px rgba(0,0,0,.55)); }
+.cut.plain img { filter: grayscale(1) contrast(1.05) drop-shadow(14px 18px 22px rgba(0,0,0,.55)); }
 .floor-shadow { position: absolute; border-radius: 50%; background: rgba(0,0,0,.6); filter: blur(22px); }
 
 /* Azure highlighter over a region of a document (multiply so the ink shows through), and a hand-drawn ring */
@@ -56,7 +57,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 
 /* tile grid: prints (slightly rotated photos) or cards (straight, for logos and UI) above and below the caption band */
 .tile { position: absolute; }
-.tile .in { position: absolute; inset: 0; background: #FBFBF9; padding: 10px; box-shadow: 8px 12px 26px rgba(0,0,0,.5), 1px 2px 5px rgba(0,0,0,.3); }
+.tile .in { position: absolute; inset: 0; background: #111; padding: 0; box-shadow: 8px 12px 26px rgba(0,0,0,.5), 1px 2px 5px rgba(0,0,0,.3); }
 .tile .in img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); }
 .tile.card .in { padding: 0; border-radius: 14px; overflow: hidden; background: #fff; }
 .tile.card .in img { object-fit: contain; filter: none; padding: 5% 7%; }
@@ -86,3 +87,18 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070
 /* empty slots a tile grid can show from frame 0 (the form first, then the tiles fill it) */
 .slot { position: absolute; border: 2px solid rgba(255,255,255,.17); background: rgba(255,255,255,.03); }
 .slot.card { border-radius: 14px; }
+
+.figure.on-paper { text-shadow: none; }
+
+/* preview captions (Kit.caps): the house caption, fixed mid-frame. Heros Bold for key words, Instrument Serif Italic for the rest */
+.caps { position: absolute; left: 0; right: 0; top: 49%; height: 0; z-index: 50; }
+.cap { position: absolute; left: 0; right: 0; top: 0; transform: translateY(-50%); text-align: center; white-space: nowrap; font-size: 60px; line-height: 1; color: #fff;
+  text-shadow: -1.3px 0 rgba(255,46,46,.55), 1.3px 0 rgba(30,170,255,.55), 0 0 14px rgba(0,0,0,.35); }
+.cap .ln { display: inline-block; }
+.cap span.b, .cap span.s { display: inline-block; }
+.cap span.b { font-family: H; font-weight: 700; letter-spacing: -.045em; }
+.cap span.s { font-family: S; font-style: italic; font-size: 1.13em; letter-spacing: -.01em; }
+.cap.box .ln { background: var(--azure); padding: 8px 18px 12px; text-shadow: none; }
+.cap.box span.b { font-family: S; font-style: italic; font-weight: 400; font-size: 1.13em; letter-spacing: -.01em; }
+.caps.dark .cap { color: #0B0D12; text-shadow: none; }
+.caps.dark .cap.box { color: #fff; }

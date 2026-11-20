@@ -76,7 +76,7 @@ about 0.3 s `power3.in` into the cut · dip through black 6-10 frames when foota
 12. **Text over picture** only on the quiet part, with contrast 4.5:1 or better: shade the plate, never add a box behind captions.
 13. **Real things stay real:** people, documents, logos, products.
 14. **Halftone** in one ink, large cells; duotone is ink plus Azure, never sepia.
-15. **Banned looks:** glow and neon, lens flares, particles, bokeh, gradient blobs, glass, grid floors, floating 3D chips, glitch,
+15. **Banned looks:** text-heavy document images, white borders and outlines on photos and cut-outs, glow and neon, lens flares, particles, bokeh, gradient blobs, glass, grid floors, floating 3D chips, glitch,
     scramble, typewriter, sparkles, hue cycling, gradient text, accent stripes, labels above headlines.
 
 ## 5. Motion checklist before you render
@@ -98,6 +98,13 @@ Licences and links: `docs/REPOS.md` in the team repo.
 
 ## 7. Owner verdicts (newest first)
 
+- **20 Nov 2026, Steve Jobs style test (hex_creatives look):** two hard rules from the owner.
+  1. **Never put a text-heavy image on screen** (an advert page, an article, a filing, a screenshot full of words): "these will never
+     work". Turn the fact into a motion graphic: the object as a picture plus the spoken figure landing, or crop a real document to
+     one short line.
+  2. **No white borders or outlines**: a white frame around a photo or a white outline around a cut-out "looks very bad and AI".
+     Prints are borderless photos with a soft shadow; cut-outs have no outline. (The reference reels use both; the owner does not
+     want them.)
 - **20 Nov 2026, Film 4 "seven buyers": the owner kept the OLD piece** (`noir/film4/blocks/m56/index_v3.html`) over a rebuild made
   with this skill and the tile-grid template (`blocks/buyers_v2`). Old: straight white logo chips, the "four more" smaller beneath
   the named three, all above the caption band, and a big Azure `$26B` sliding in from the right with ghost trails. New: rounded cards

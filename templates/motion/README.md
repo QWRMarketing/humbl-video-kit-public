@@ -9,8 +9,9 @@ captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid
 | Template | Use it when the voice... | You supply |
 |---|---|---|
 | `cutout-on-stage.html` | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
-| `framed-print.html` | names a place, an era, a moment | one photo (optionally a second that slides in underneath) |
-| `document-highlight.html` | says a number or a claim | the **real** document as an image, and where the figure is on it |
+| `framed-print.html` | names a place, an era, an object; or says a number about a thing | one photo; optionally a second print, or a `figure` that lands under it |
+| `many-grid.html` | says a quantity ("fifty computers") | one clear picture of a single unit; it repeats that many times, slowly then in a rush |
+| `document-highlight.html` | says a number or claim that lives on a short, mostly visual document | the **real** document cropped to the one line (never a page of text), and where the figure is on it |
 | `tile-grid.html` | reads out a list (companies, products, people), then singles one out or says the number for the whole list | one image per name (`prints` for photos, `cards` for official logos); optional `figure` with `layout: above` |
 | `flash-sting.html` | needs a 1 to 2 s hook or turn, **once per film** | 4 to 8 stills; each gets a hard black-and-white, Azure halftone or window look |
 
@@ -33,6 +34,13 @@ node skills\motionmaxxing\scripts\render.mjs templates\motion\cutout-on-stage.ht
 4. Render stills, look at them, then render the clip. Import it into Kino and place it at the cue.
 
 ## Rules baked in (do not undo them)
+
+- **No white borders or outlines** (owner, 20 Nov 2026: they look bad and AI-made). Prints are borderless photos with a soft shadow;
+  cut-outs have no outline.
+
+- **No text-heavy images, ever** (owner, 20 Nov 2026): no advert pages, articles, filings or screenshots full of words. Turn the fact
+  into a picture plus the spoken figure. Crop any real document to one short line.
+- Every template takes `captions` for a preview with the house caption (fixed mid-frame). In a film the captions come from the edit.
 
 - Fast start, long settle, no bounce; things arrive from a direction that makes sense; shadows fall down-right.
 - One thing drifts while the frame holds (the ground, or the picture inside the print, or the push on the document).

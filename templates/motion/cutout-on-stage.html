@@ -8,17 +8,18 @@
 <script src="../../skills/motionmaxxing/runtime/motion.js"></script>
 <script src="./kit.js"></script>
 <script>
-/* CUT-OUT ON A STAGE. A person or object cut out of a photo, thin white outline, standing on a dark stage (or paper, or a blurred
+/* CUT-OUT ON A STAGE. A person or object cut out of a photo, no outline, standing on a dark stage (or paper, or a blurred
    footage plate), rising onto its mark as the voice names it. Use it to introduce a person or thing. Edit CFG only.
    Cut-outs are transparent PNGs (rembg, or scripts/gpt_image.sh --transparent). Real people: real photos only. */
 const CFG = {
   frames: 72,                       // length at 24 fps (3 s). Match it to the caption window it sits under.
   ground: './demo/scene.jpg',       // a still of the place (blurred and darkened for you) | 'stage' | 'paper'. Prefer a real place: a bare stage reads empty.
-  outline: true,                    // thin white outline around each cut-out
+  outline: false,                   // keep false: the owner found the white outline bad and AI-looking
   items: [                          // one or more cut-outs, back to front. `at` = the frame its word is heard.
     { src: './demo/character.png', height: 1240, x: 540, feet: 1700, at: 2, from: 'below' },
     // { src: './demo/prop.png', height: 520, x: 830, feet: 1700, at: 22, from: 'right' },
   ],
+  captions: null,                   // preview only: see Kit.caps in kit.js
 };
 
 const main = document.getElementById('main');
@@ -41,5 +42,6 @@ CFG.items.forEach((it, i) => {
   // after landing, the hero (first item) leans in very slowly; later items stay still (only one thing drifts)
   if (i === 0) M.kf('#it0', 'scale', [[it.at + 12, 1], [CFG.frames, 1.035, 'cruise']]);
 });
+if (CFG.captions) Kit.caps(M, CFG.captions);
 window.__ready = Motion.loaded();
 </script></body></html>

@@ -8,32 +8,42 @@
 <script src="../../skills/motionmaxxing/runtime/motion.js"></script>
 <script src="./kit.js"></script>
 <script>
-/* Size the print to fill the frame (about 0.8 of the width): a small card on an empty ground reads as a slide. */
-/* FRAMED PRINT. A photograph as a physical print with a white border, dropped onto a paper ground (or a dark stage), with an
-   optional second print sliding in underneath. Use it for a place, an era or a person the voice has just named: no name tag.
-   Edit CFG only. Photos print in black and white by default (set colour: true for a present-day shot). */
+/* PRINT. A photograph as a physical, borderless print with a soft shadow, dropped onto a paper ground (or a dark stage), with an
+   optional second print sliding in, or a spoken figure landing below it (a thing, then its number).
+   Use it for a place, an era, an object or a person the voice has just named: no name tag.
+   Size the print to fill the frame (about 0.8 of the width): a small card on an empty ground reads as a slide.
+   Never frame a page of text: turn the fact into a picture plus the figure. Edit CFG only.
+   Photos print in black and white by default (set colour: true for a present-day shot). */
 const CFG = {
   frames: 72,
-  ground: 'paper',                  // 'paper' | 'stage' | a path to a footage still
+  ground: 'paper',                  // 'paper' | 'stage' | a path to a still (blurred and darkened for you)
   print: { src: './demo/scene.jpg', w: 900, h: 1060, cx: 540, cy: 830, rot: -1.6, at: 0, frame: true, colour: false },
-  under: null,                      // e.g. { src: './demo/other.jpg', w: 520, h: 640, cx: 760, cy: 1180, rot: 3.2, at: 26 }
-  shade: .48,                       // darkens the print's lower half so a white caption reads over it (0 to .6)
+  under: null,                      // a second print: { src, w, h, cx, cy, rot, at, over: false }  (over: true puts it on top)
+  figure: null,                     // { text: '$666.66', at: 30 } = the spoken figure, centred below the caption band (keep the print above it)
+  shade: .48,                       // darkens the lower half of the print so a white caption reads over it (0 to .6)
+  captions: null,                   // preview only: see Kit.caps in kit.js. In a film the captions come from the edit.
+  captionsDark: null,               // preview only: force dark (true) or white (false) preview captions
 };
 
-const P = CFG.print, U = CFG.under;
+const P = CFG.print, U = CFG.under, F = CFG.figure;
 const isPlate = !['stage', 'paper'].includes(CFG.ground);
 const printHTML = (p, id) =>
   `<div class="print${p.frame ? ' frame' : ''}" id="${id}" style="left:${p.cx - p.w / 2}px;top:${p.cy - p.h / 2}px;width:${p.w}px;height:${p.h}px">` +
   `<div style="position:relative;width:100%;height:100%;overflow:hidden"><img id="${id}img" src="${p.src}" style="${p.colour ? 'filter:none' : ''}">` +
   `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,${CFG.shade}) 100%)"></div></div></div>`;
+const light = CFG.ground === 'paper';
 document.getElementById('main').innerHTML =
-  (isPlate ? `<div class="g-plate" id="ground" style="background-image:url(${CFG.ground})"></div>` : `<div class="g-${CFG.ground}" id="ground"></div>`) +
-  (U ? printHTML(U, 'under') : '') + printHTML(P, 'print') +
-  `<div class="vig${CFG.ground === 'paper' ? ' soft' : ''}"></div>` + Kit.grain() + Kit.guide();
+  (isPlate ? `<div class="g-plate mono" id="ground" style="background-image:url(${CFG.ground})"></div>` : `<div class="g-${CFG.ground}" id="ground"></div>`) +
+  (U && !U.over ? printHTML(U, 'under') : '') + printHTML(P, 'print') + (U && U.over ? printHTML(U, 'under') : '') +
+  (F ? `<div class="figure${light ? ' on-paper' : ''}" id="fig" style="top:${1920 * .6}px;font-size:${F.size || 250}px"><span>${F.text}</span></div>` : '') +
+  `<div class="vig${light ? ' soft' : ''}"></div>` + Kit.grain() + Kit.guide();
 
 const M = Kit.film(CFG.frames);
+if (isPlate) Kit.drift(M, '#ground', CFG.frames, 1.03, 1.08);
 Kit.land(M, '#print', P.at, { dir: 'above', rot: P.rot, spin: -2.2, scale: 1.09, frames: 12 });   // dropped onto the table from above
-M.kf('#printimg', 'scale', [[0, 1.0], [CFG.frames, 1.07, 'cruise']]);                                // the picture inside pushes in: the one drift
+M.kf('#printimg', 'scale', [[0, 1.0], [CFG.frames, 1.07, 'cruise']]);                                // the picture inside pushes in
 if (U) Kit.land(M, '#under', U.at, { dir: 'right', rot: U.rot, spin: 2.4, scale: 1.04, frames: 10 });
+if (F) M.enter('#fig', { at: F.at, frames: 8, ease: 'snapSettle', from: { scale: 1.36, y: 22, opacity: .35 } });
+if (CFG.captions) Kit.caps(M, CFG.captions, { dark: CFG.captionsDark != null ? CFG.captionsDark : (light && !F) });
 window.__ready = Motion.loaded();
 </script></body></html>

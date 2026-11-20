@@ -34,5 +34,22 @@ const Kit = {
   grain() {
     return '<div class="grain"><svg xmlns="http://www.w3.org/2000/svg"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.1 -.2"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg></div>';
   },
+  /* PREVIEW captions, so a piece can be judged the way it will be seen. In a film the captions come from the edit (the caption
+     kit), not from here. Fixed mid-frame; the whole phrase is laid out at once and each word fades in on its own frame.
+     phrases: [{ from, to, box, words: [{ t: 'Steve', b: true, at: 4 }, ...] }]   b = bold key word; at = frame the word is heard */
+  caps(M, phrases, o = {}) {
+    const host = document.createElement('div'); host.className = 'caps' + (o.dark ? ' dark' : '');
+    host.innerHTML = phrases.map((p, i) => `<div class="cap${p.box ? ' box' : ''}" id="cap${i}"><span class="ln">` +
+      p.words.map((w, k) => `<span class="${w.b ? 'b' : 's'}" id="cap${i}w${k}">${w.t}</span>`).join(' ') + '</span></div>').join('');
+    document.getElementById('main').appendChild(host);
+    phrases.forEach((p, i) => {
+      M.show('#cap' + i, p.from, p.to);
+      p.words.forEach((w, k) => {
+        const a = Math.max(1, w.at - 1);
+        M.kf(`#cap${i}w${k}`, 'opacity', [[0, 0], [a, 0], [a + 5, 1, 'softLand']]);
+        M.kf(`#cap${i}w${k}`, 'y', [[0, 7], [a, 7], [a + 5, 0, 'softLand']]);
+      });
+    });
+  },
   guide() { return '<div class="guide"><i class="top"></i><i class="band"></i><i class="bot"></i></div>'; },
 };

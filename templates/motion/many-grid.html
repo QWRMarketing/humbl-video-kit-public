@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: one against many</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="./kit.css">
+</head><body>
+<div id="main"></div>
+<script src="../../skills/motionmaxxing/runtime/vendor/gsap.min.js"></script>
+<script src="../../skills/motionmaxxing/runtime/motion.js"></script>
+<script src="./kit.js"></script>
+<script>
+/* ONE AGAINST MANY. The voice says a quantity ("fifty computers", "two hundred stores"): the same small print appears that many
+   times, slowly at first and then in a rush, filling the frame above and below the caption band. Scale shown, not written.
+   Use a clear picture of ONE unit (an object, a building, a face). Up to about 80 reads; beyond that, show a part. Edit CFG only. */
+const CFG = {
+  frames: 60,
+  ground: './demo/scene.jpg',
+  src: './demo/tiles/t3.jpg',       // the one unit
+  count: 50, cols: 5,
+  start: 3, span: 34,               // the first lands on `start`; all are in after `span` more frames (the build accelerates)
+  captions: null,
+};
+
+const W = 1080, H = 1920, n = CFG.count, cols = CFG.cols, rows = Math.ceil(n / cols), rowsTop = Math.ceil(rows / 2), rowsBot = rows - rowsTop;
+const margin = 48, gap = 12, cw = (W - 2 * margin - (cols - 1) * gap) / cols;
+const zoneTop = [H * .2, H * .44 - 46], zoneBot = [H * .54 + 46, H * .8];
+const ch = Math.min((zoneTop[1] - zoneTop[0] - (rowsTop - 1) * gap) / rowsTop, (zoneBot[1] - zoneBot[0] - (Math.max(1, rowsBot) - 1) * gap) / Math.max(1, rowsBot), cw * .8);
+const cells = Array.from({ length: n }, (_, i) => {
+  const r = Math.floor(i / cols), c = i % cols, top = r < rowsTop;
+  const y = top ? zoneTop[1] - (rowsTop - r) * ch - (rowsTop - 1 - r) * gap : zoneBot[0] + (r - rowsTop) * (ch + gap);
+  const at = Math.round(CFG.start + CFG.span * Math.pow(i / Math.max(1, n - 1), .5));       // wide gaps first, then a rush
+  return { i, x: margin + c * (cw + gap), y, at, rot: (((i * 29) % 5) - 2) * .35 };
+});
+document.getElementById('main').innerHTML =
+  `<div class="g-plate mono" id="ground" style="background-image:url(${CFG.ground})"></div>` +
+  cells.map(c => `<div class="tile" id="c${c.i}" style="left:${c.x}px;top:${c.y}px;width:${cw}px;height:${ch}px;transform:rotate(${c.rot}deg)"><div class="in"><img src="${CFG.src}"></div></div>`).join('') +
+  `<div class="vig"></div>` + Kit.grain() + Kit.guide();
+
+const M = Kit.film(CFG.frames);
+Kit.drift(M, '#ground', CFG.frames, 1.03, 1.08);
+cells.forEach(c => {
+  gsap.set('#c' + c.i, { rotation: c.rot });
+  M.enter('#c' + c.i, { at: c.at, frames: c.i < 3 ? 8 : 5, ease: 'softLand', from: { scale: 1.28, y: -14, opacity: 0 } });
+});
+if (CFG.captions) Kit.caps(M, CFG.captions);
+window.__ready = Motion.loaded();
+</script></body></html>
