@@ -14,6 +14,7 @@ Footage, renders and licensed audio are **not** in the repo (see "What you bring
 | Path | What |
 |---|---|
 | `CLAUDE.md`, `docs/STYLE_RULES.md` | the rules and the editing workflow |
+| `docs/RUNLOG_TEMPLATE.md`, `docs/runs/` | log each video's timings and rework; `film4_baseline.md` is the comparison |
 | `skills/` | full copies of the skills we use; copy them to `~/.claude/skills` |
 | `skills/motionmaxxing` | motion-graphics skill (upstream Apache-2.0) **with our house pack**: `house/humbl/GUARDRAILS.md` |
 | `skills/stock-picker`, `docu-reel`, `humbl-voice-videos`, `anticipation-script-humbl-voice` | our stock rules, the Metromedia/Edo engine skill, the humbl.voice video and script skills |
