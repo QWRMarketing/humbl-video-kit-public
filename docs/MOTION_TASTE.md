@@ -98,6 +98,14 @@ Licences and links: `docs/REPOS.md` in the team repo.
 
 ## 7. Owner verdicts (newest first)
 
+- **20 Nov 2026, APPROVED TEMPLATE "blueprint build"** (`templates/motion/blueprint-build.html`): the second reference rebuild,
+  approved on the first showing ("yes"). The blueprint shot of the shopping-cart reel (15 to 20 s) with the first Macintosh: two
+  drawing sheets fly in and leave, a card lands, eight parts wait in a tray below and fly up one by one, each leaving a dashed
+  imprint, measuring lines draw on, the real object rises at the end. What made it pass first time: the reference shot was
+  studied frame by frame before building, every layer was kept, and the lower half was never empty (the parts tray). House
+  changes that were accepted: Azure line art, no border on the card, no labels, no text document at the end, caption fixed
+  mid-frame. Drawing rules taken from lemo-opuscar's blueprint recipe (line weights, paper fill before outline, centre line,
+  hatching, one real thing once).
 - **20 Nov 2026, APPROVED TEMPLATE "orbit"** (`templates/motion/orbit.html`): "yes, see, this is better", after three rejected
   attempts. What was wrong before, in the owner's words: small round product photos "look very bad when you make them small";
   the big-cut-out version was built on a guess ("rea video thing didn't give you proper instructions"); a clean poster-style

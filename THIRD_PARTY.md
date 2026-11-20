@@ -16,3 +16,9 @@
 
 Everything else is our own work. Not included on purpose: footage, renders, all audio (Artlist and Epidemic files stay licensed to
 the account that downloaded them), the Akira Expanded font, API keys.
+
+## Demo pictures with a licence
+
+| File | Source | Licence | Note |
+|---|---|---|---|
+| `templates/motion/demo/mac.png` | Wikimedia Commons, "Macintosh 128k transparency.png" by User:Grm wnr (from "Macintosh 128k.jpg") | CC BY-SA 3.0 | made black and white and trimmed; this copy is under the same licence. Demo only: a film that shows it must credit it, so use your own cleared photo in a real film |

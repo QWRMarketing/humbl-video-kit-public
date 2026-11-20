@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: blueprint build</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+@font-face { font-family: S; src: url("../../assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+@font-face { font-family: Hb; src: url("../../assets/fonts/texgyreheros-bold.otf"); font-weight: 700; }
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #DDDFE3; }
+canvas { display: block; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+</head><body>
+<div data-composition-id="main" data-width="1080" data-height="1920" data-duration="4"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script>
+/* BLUEPRINT BUILD (owner-approved 20 Nov 2026). The blueprint shot from the owner's reference (hex_creatives, shopping-cart
+   reel, 15-20 s), rebuilt layer for layer: two drawing sheets fly in, stack and leave; a card lands; the object's parts wait in
+   a tray below (an exploded kit), fly up one by one and lock, each leaving a dashed imprint; measuring lines draw on; then the
+   real thing rises from below. Use it for "X built / invented / designed this object".
+   Drawing language after lemo-opuscar's blueprint recipe: four line weights, every solid filled with paper before its outline,
+   dashed centre line, 45 degree hatching, dimension lines, and one real thing, once. A canvas page: render(t) draws any frame
+   from time alone. Azure line art, no border on the card, no labels: the caption (fixed mid-frame) carries the words.
+   TO USE IT FOR ANOTHER OBJECT: (1) edit CFG; (2) redraw PARTS: 6 to 9 simple shapes around a 300 x 420 box centred on 0,0,
+   each with its centre `c`, the second it flies `at`, and its place in the tray `tray: [x, y, turn]`; (3) redraw the lines in
+   drawLines() and the second view in side(). Draw only what the real object has: it is a drawing, not a made-up document. */
+const CFG = {
+  real: './demo/mac.png',                                         // a cut-out PNG of the real object (black and white reads best); it rises at the end
+  caption: [                                                      // two phrases; each word: [text, the second it is heard, 1 = bold key word]
+    { a: 0, b: 1.92, w: [['In', .1, 0], ['1984,', .3, 1], ['Steve', .72, 1], ['Jobs', .95, 1]] },
+    { a: 1.92, b: 4.1, w: [['put', 2.0, 0], ['a', 2.16, 0], ['computer', 2.28, 1], ['in', 2.72, 0], ['a', 2.86, 0], ['box.', 3.0, 1]] },
+  ],
+};
+const DUR = 4, W = 1080, H = 1920, AZ = '#2E86FF', INK = '#0B0D12', CARD = { x: 540, y: 500, w: 640, h: 740 }, TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - clamp(t), 3), ei = t => Math.pow(clamp(t), 3);
+const back = (t, s = 1.8) => { t = clamp(t) - 1; return 1 + t * t * ((s + 1) * t + s); };
+const rad = d => d * Math.PI / 180;
+const ctx = document.getElementById('c').getContext('2d'), IMG = {};
+const LW = { outline: 6, detail: 3.8, thin: 2.4, hair: 1.5 }, S = 1.22;
+
+const rr = (x0, y0, x1, y1, r) => { ctx.beginPath(); ctx.roundRect(x0, y0, x1 - x0, y1 - y0, r); };
+const solid = (col, lw, paper) => { if (paper) { ctx.fillStyle = paper; ctx.fill(); } ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); };
+
+// The Macintosh front elevation as parts. Each: its own centre (so it can turn as it flies), where it comes from, when, and how to draw it at 0,0.
+const PARTS = [
+  { at: 1.16, c: [0, -25], tray: [250, 1420, -6], draw: (col, P) => { rr(-150, -200, 150, 200, 16); solid(col, LW.outline, P); ctx.beginPath(); ctx.moveTo(-150, -182); ctx.lineTo(150, -182); ctx.strokeStyle = col; ctx.lineWidth = LW.thin; ctx.stroke(); } },           // case
+  { at: 1.34, c: [0, -120], tray: [650, 1215, 5], draw: (col, P) => { rr(-122, -100, 122, 100, 12); solid(col, LW.detail, P); } },                                                                                                                                  // bezel recess
+  { at: 1.50, c: [0, -125], tray: [900, 1440, -8], draw: (col, P) => { rr(-98, -75, 98, 75, 16); solid(col, LW.detail, P); ctx.save(); rr(-98, -75, 98, 75, 16); ctx.clip(); ctx.strokeStyle = col; ctx.globalAlpha *= .45; ctx.lineWidth = LW.hair;
+      for (let k = -200; k < 220; k += 13) { ctx.beginPath(); ctx.moveTo(k, 80); ctx.lineTo(k + 160, -80); ctx.stroke(); } ctx.restore(); } },                                                                                                                   // screen, hatched
+  { at: 1.66, c: [71, 41], tray: [640, 1440, 10], draw: (col, P) => { rr(-51, -6, 51, 6, 6); solid(col, LW.detail, P); ctx.beginPath(); ctx.arc(0, 6, 13, 0, Math.PI); ctx.strokeStyle = col; ctx.lineWidth = LW.thin; ctx.stroke(); } },                            // floppy slot
+  { at: 1.78, c: [-111, 86], tray: [505, 1530, 20], draw: (col, P) => { rr(-11, -11, 11, 11, 3); solid(col, LW.thin, P); } },                                                                                                                                       // badge
+  { at: 1.88, c: [0, 186], tray: [700, 1590, -4], draw: (col, P) => { ctx.beginPath(); ctx.moveTo(-150, -11); ctx.lineTo(150, -11); ctx.lineTo(136, 11); ctx.lineTo(-136, 11); ctx.closePath(); solid(col, LW.outline, P); } },                                         // foot
+  { at: 2.04, c: [-40, 250], tray: [650, 1730, 3], draw: (col, P) => { rr(-150, -22, 150, 22, 6); solid(col, LW.outline, P); ctx.strokeStyle = col; ctx.lineWidth = LW.hair;
+      [-8, 6].forEach(y => { ctx.beginPath(); ctx.moveTo(-140, y); ctx.lineTo(140, y); ctx.stroke(); }); for (let x = -126; x <= 126; x += 21) { ctx.beginPath(); ctx.moveTo(x, -20); ctx.lineTo(x, 6); ctx.stroke(); } } },                                     // keyboard
+  { at: 2.20, c: [178, 248], tray: [945, 1650, 205], draw: (col, P) => { rr(-24, -30, 24, 30, 9); solid(col, LW.outline, P); ctx.beginPath(); ctx.moveTo(-24, -6); ctx.lineTo(24, -6); ctx.strokeStyle = col; ctx.lineWidth = LW.thin; ctx.stroke(); } },            // mouse (rolls in)
+];
+function drawLines(t0, col) {                                     // what is drawn on, not flown in: cable, vents, centre line, dimensions, leaders
+  const pen = (pts, a, b, lw, dash) => { const k = eo(seg(t0, a, b)); if (k <= 0) return; let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(...pts[0]); let left = L * k; for (let i = 1; i < pts.length && left > 0; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), f = Math.min(1, left / d);
+      ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)); left -= d; } if (dash) ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); return k; };
+  const cable = []; for (let i = 0; i <= 24; i++) { const u = i / 24, a = 1 - u; cable.push([a * a * a * 178 + 3 * a * a * u * 215 + 3 * a * u * u * 205 + u * u * u * 150, a * a * a * 218 + 3 * a * a * u * 150 + 3 * a * u * u * 195 + u * u * u * 150]); }
+  pen(cable, 2.52, 2.78, LW.detail);
+  for (let i = 0; i < 6; i++) pen([[-60 + i * 24, -214], [-60 + i * 24, -200]], 2.3 + i * .03, 2.42 + i * .03, LW.thin);                              // vents
+  const G = 'rgba(40,46,60,.78)';
+  const d0 = col; col = G;                                        // the measuring lines are ink grey, not Azure
+  pen([[0, -300], [0, 300]], 2.36, 2.7, LW.hair, [26, 7, 5, 7]);                                                                                     // centre line (long-short)
+  if (pen([[-205, -225], [-205, 197]], 2.44, 2.74, LW.thin) > .98) { [[-205, -225, 1], [-205, 197, -1]].forEach(([x, y, s]) => { ctx.beginPath(); ctx.moveTo(x - 7, y + 14 * s); ctx.lineTo(x, y); ctx.lineTo(x + 7, y + 14 * s); ctx.strokeStyle = G; ctx.lineWidth = LW.thin; ctx.stroke(); }); }
+  pen([[-222, -225], [-160, -225]], 2.4, 2.56, LW.hair); pen([[-222, 197], [-146, 197]], 2.4, 2.56, LW.hair);
+  if (pen([[-150, -268], [150, -268]], 2.52, 2.8, LW.thin) > .98) { [[-150, -268, 1], [150, -268, -1]].forEach(([x, y, s]) => { ctx.beginPath(); ctx.moveTo(x + 14 * s, y - 7); ctx.lineTo(x, y); ctx.lineTo(x + 14 * s, y + 7); ctx.strokeStyle = G; ctx.lineWidth = LW.thin; ctx.stroke(); }); }
+  pen([[-150, -284], [-150, -236]], 2.5, 2.62, LW.hair); pen([[150, -284], [150, -236]], 2.5, 2.62, LW.hair);
+  [[[60, -150], [215, -250]], [[110, 16], [222, -40]], [[-111, 61], [-228, 120]]].forEach((L, i) => { const k = pen(L, 2.6 + i * .08, 2.82 + i * .08, LW.hair);                   // leaders with empty balloons (no words)
+    if (k > 0) { ctx.beginPath(); ctx.arc(L[0][0], L[0][1], 4, 0, TAU); ctx.fillStyle = G; ctx.fill(); } if (k > .98) { ctx.beginPath(); ctx.arc(L[1][0] + (L[1][0] > 0 ? 13 : -13), L[1][1] - 4, 14, 0, TAU); ctx.strokeStyle = G; ctx.lineWidth = LW.thin; ctx.stroke(); } });
+}
+function mac(col, paper) { PARTS.forEach(p => { ctx.save(); ctx.translate(p.c[0], p.c[1]); p.draw(col, paper); ctx.restore(); }); }      // the whole drawing at once (sheets, background)
+function side(col, paper) {                                       // side elevation for the second sheet
+  ctx.beginPath(); ctx.moveTo(-120, -225); ctx.lineTo(96, -225); ctx.lineTo(126, 175); ctx.lineTo(-150, 175); ctx.lineTo(-150, -150); ctx.closePath(); solid(col, LW.outline, paper);
+  ctx.beginPath(); ctx.moveTo(-150, 175); ctx.lineTo(-136, 197); ctx.lineTo(118, 197); ctx.lineTo(126, 175); solid(col, LW.detail, null);
+  ctx.setLineDash([9, 7]); ctx.beginPath(); ctx.moveTo(60, -195); ctx.lineTo(84, 5); ctx.lineTo(-70, 5); ctx.lineTo(-90, -195); ctx.closePath(); ctx.lineWidth = LW.thin; ctx.stroke(); ctx.setLineDash([]);     // hidden: the tube
+  for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-140, -90 + i * 18); ctx.lineTo(-96, -90 + i * 18); ctx.lineWidth = LW.hair; ctx.stroke(); }
+}
+function sheet(x, y, rot, w, h, alpha, inner) { ctx.save(); ctx.translate(x, y); ctx.rotate(rad(rot)); ctx.globalAlpha = alpha;
+  ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 34; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 20; ctx.fillStyle = '#F5F6F8'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.shadowColor = 'transparent'; inner(); ctx.restore(); }
+function caption(t) {                                             // house caption, fixed mid-frame: the phrase is laid out once, words fade in place
+  const PH = CFG.caption;
+  PH.forEach(p => { if (t < p.a || t >= p.b) return; const f = n => n ? '700 62px Hb' : 'italic 70px S', gap = 15;
+    const ws = p.w.map(w => { ctx.font = f(w[2]); return ctx.measureText(w[0]).width; }), total = ws.reduce((s, x) => s + x, 0) + gap * (ws.length - 1); let x = 540 - total / 2;
+    const out = 1 - seg(t, p.b - .1, p.b - .02);
+    p.w.forEach((w, i) => { const a = eo(seg(t, w[1] - .04, w[1] + .17)) * out; if (a > 0) { ctx.font = f(w[2]); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.globalAlpha = a; ctx.fillText(w[0], x, 962 + (1 - a) * 8); ctx.globalAlpha = 1; } x += ws[i] + gap; }); });
+}
+function render(t) {
+  t = clamp(t, 0, DUR); const u = t / DUR;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  const g = ctx.createRadialGradient(W / 2, H * .42, 100, W / 2, H * .5, 1200); g.addColorStop(0, '#ECEDF0'); g.addColorStop(.6, '#E1E3E7'); g.addColorStop(1, '#C3C6CD'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(250 - 26 * u, 1250 - 12 * u); ctx.rotate(rad(-13)); ctx.scale(3.6, 3.6); ctx.globalAlpha = .075; mac('#2B3A5C', null); ctx.restore();          // the faint oversized drawing behind everything
+  ctx.save(); ctx.translate(900 + 18 * u, 300); ctx.rotate(rad(9)); ctx.scale(2.3, 2.3); ctx.globalAlpha = .055; side('#2B3A5C', null); ctx.restore();
+  const cam = 1 + .035 * u; ctx.translate(540, 900); ctx.scale(cam, cam); ctx.translate(-540, -900);
+
+  // beat 1: two drawing sheets fly in, stack, and leave
+  const SH = [{ in0: 0, from: [-640, 170, -26], rest: [420, 500, -5], out: [-190, -980, -34], d: mac }, { in0: .2, from: [700, 260, 24], rest: [665, 590, 6], out: [900, -120, 30], d: side }];
+  SH.forEach(s => { const a = back(seg(t, s.in0, s.in0 + .36), 1.2), o = ei(seg(t, .86, 1.14)); if (a <= 0 || o >= 1) return;
+    const drift = seg(t, s.in0 + .36, .86) * 10, x = lerp(s.rest[0] + s.from[0] * (1 - a), s.rest[0] + s.out[0], o) + drift * (s.rest[0] < 540 ? 1 : -1), y = lerp(s.rest[1] + s.from[1] * (1 - a), s.rest[1] + s.out[1], o);
+    sheet(x, y, lerp(s.rest[2] + s.from[2] * (1 - a), s.out[2], o), 460, 600, 1, () => { ctx.scale(.84, .84); ctx.translate(0, -10); s.d('#252A36', '#F5F6F8'); }); });
+
+  // beat 2: the card lands; the parts wait in a tray below (an exploded kit), fly up one by one and lock; each leaves a dashed imprint
+  const land = back(seg(t, .84, 1.14), .5); let bump = 0; PARTS.forEach(p => { const q = t - p.at - .3; if (q >= 0) bump += .012 * Math.exp(-q * 18); });
+  if (land > 0) { ctx.save(); ctx.translate(CARD.x, CARD.y - 620 * (1 - land)); ctx.rotate(rad(-5 * (1 - land))); ctx.scale(1 + bump, 1 + bump);
+    ctx.shadowColor = 'rgba(0,0,0,.32)'; ctx.shadowBlur = 44; ctx.shadowOffsetX = 12; ctx.shadowOffsetY = 26; ctx.fillStyle = '#F7F8FA'; ctx.fillRect(-CARD.w / 2, -CARD.h / 2, CARD.w, CARD.h); ctx.restore(); }
+  PARTS.forEach((p, i) => { const pop = back(seg(t, .9 + i * .045, 1.16 + i * .045), 2.0), k = seg(t, p.at, p.at + .34), e = back(k, 1.35); if (pop <= 0) return;
+    if (k > 0) { ctx.save(); ctx.translate(p.tray[0], p.tray[1]); ctx.rotate(rad(p.tray[2])); ctx.scale(S, S); ctx.globalAlpha = .38 * (1 - seg(t, 2.96, 3.2)); ctx.setLineDash([7, 7]); const keep = { ...LW }; LW.outline = LW.detail = LW.thin = LW.hair = 1.3; p.draw('#3A4254', null); Object.assign(LW, keep); ctx.restore(); }
+    const tx = CARD.x + S * p.c[0] * (1 + bump), ty = CARD.y - 6 + S * p.c[1] * (1 + bump);
+    ctx.save(); ctx.translate(lerp(p.tray[0], tx, e), lerp(p.tray[1], ty, e) - 60 * Math.sin(Math.PI * k)); ctx.rotate(rad(p.tray[2] * (1 - e))); ctx.scale(S * pop * (1 + .1 * Math.sin(Math.PI * k)), S * pop * (1 + .1 * Math.sin(Math.PI * k)));
+    if (k > 0 && k < 1) { ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 14; }
+    p.draw(AZ, '#F7F8FA'); ctx.restore(); });
+  if (t > 2.2) { ctx.save(); ctx.translate(CARD.x, CARD.y - 6); ctx.scale(S, S); drawLines(t, AZ); ctx.restore(); }
+
+  // beat 3: the one real thing rises from below
+  const up = eo(seg(t, 3.0, 3.44)); if (up > 0) { const im = IMG.mac, hgt = 730 * (1 + .03 * seg(t, 3.42, DUR)), wdt = hgt * im.width / im.height, x = 540, y = 1505 + 980 * (1 - up);
+    ctx.save(); ctx.globalAlpha = .34 * up; ctx.fillStyle = '#000'; ctx.filter = 'blur(26px)'; ctx.beginPath(); ctx.ellipse(x + 14, y + hgt / 2 - 6, wdt * .46, 34, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rad(3 * (1 - up))); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetX = 10; ctx.shadowOffsetY = 16; ctx.drawImage(im, -wdt / 2, -hgt / 2, wdt, hgt); ctx.restore(); }
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0); caption(t);
+  const v = ctx.createRadialGradient(W / 2, H / 2, 640, W / 2, H / 2, 1200); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+window.DUR = DUR; window.render = render; window.__duration = DUR; window.__seek = t => render(t);
+window.__ready = Promise.all([document.fonts.load('italic 70px S'), document.fonts.load('700 62px Hb'), new Promise((ok, no) => { const im = new Image(); im.onload = () => { IMG.mac = im; ok(); }; im.onerror = () => no(new Error('missing mac')); im.src = CFG.real; })])
+  .then(() => { window.READY = true; render(0); });
+</script></body></html>
