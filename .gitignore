@@ -36,3 +36,4 @@ __pycache__/
 !skills/**/*.gif
 !engine/kit/**/*.jpg
 !engine/kit/**/*.png
+!templates/motion/demo/tiles/*.jpg
