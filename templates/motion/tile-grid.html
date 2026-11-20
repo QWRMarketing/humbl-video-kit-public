@@ -17,7 +17,8 @@ const CFG = {
   frames: 96,
   ground: './demo/scene.jpg',
   kind: 'prints',                   // 'prints' | 'cards'
-  layout: 'around',                 // 'around' = one row above the caption band and one below | 'above' = both rows above it
+  layout: 'around',                 // 'around' = one row above the caption band and one below | 'above' = both rows above it.
+                                    // Logo cards: use 'above' so the list is one symmetric block (owner's verdict, 20 Nov 2026).
   split: null,                      // how many tiles in the first row (default: half). In 'above' the first row is the bigger one.
   tiles: [                          // `at` = the frame each name is heard. Uneven gaps are good: they follow the voice.
     { src: './demo/tiles/t1.jpg', at: 4 }, { src: './demo/tiles/t2.jpg', at: 15 }, { src: './demo/tiles/t3.jpg', at: 24 },
@@ -39,7 +40,7 @@ const yB = above ? bandTop - 46 - thB : bandBot + 46;
 const tiles = CFG.tiles.map((t, i) => {
   const top = i < nTop, k = top ? i : i - nTop, inRow = top ? nTop : n - nTop, tw = top ? twA : twB, th = top ? thA : thB;
   const x0 = (W - (inRow * tw + (inRow - 1) * gap)) / 2;
-  const dx = ((i * 37) % 17) - 8, dy = ((i * 53) % 13) - 6;                                   // hand-placed: never a perfect grid
+  const dx = cards ? 0 : ((i * 37) % 17) - 8, dy = cards ? 0 : ((i * 53) % 13) - 6;            // prints are hand-placed; cards sit on a true, symmetric grid
   const rot = cards ? 0 : (((i * 29) % 7) - 3) * .5 || .5;                                    // prints are never at 0 degrees; cards are straight
   return { ...t, i, top, tw, th, x: x0 + k * (tw + gap) + dx, y: (top ? yA : yB) + dy, rot };
 });

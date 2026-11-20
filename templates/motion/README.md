@@ -39,6 +39,8 @@ node skills\motionmaxxing\scripts\render.mjs templates\motion\cutout-on-stage.ht
 - Photos print in black and white unless it is a present-day shot (`colour: true`).
 - The marked figure on a document must be readable on a phone: raise `docW` until the text is at least 4 % of the frame height.
 - The tile grid keeps the caption band empty on purpose: tiles sit above and below it. Do not add a middle row.
+- Logo and UI cards form one symmetric, centred block on a true grid (`kind: 'cards'`, `layout: 'above'`). Only photo prints are
+  hand-placed and rotated, and only prints may sit either side of the caption band.
 - The sting is the only place fast flashes are allowed. Never run two, and cut out of it on a word.
 - A bare dark stage reads as empty: give `cutout-on-stage` a still of the real place as its ground.
 - On a light paper ground, use the caption kit's `dark` style or the template's shade so the caption reads.

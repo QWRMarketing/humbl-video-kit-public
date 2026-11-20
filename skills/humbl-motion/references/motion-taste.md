@@ -71,7 +71,8 @@ about 0.3 s `power3.in` into the cut · dip through black 6-10 frames when foota
 9. **Prints** are never at 0 degrees: -2.5° to +2.5°, each different; stacks of at most 3-4, offset about 70 px.
 10. **Photos:** one grade and one register across the film; black and white for the past, colour for the present; never the same
     frame twice (a crop or mirror counts).
-11. **Margins** 48-90 px; cards align to shared edges; nothing floats centred with no relation to anything.
+11. **Margins** 48-90 px; cards align to shared edges; nothing floats centred with no relation to anything. **Logo and UI cards sit
+    in one symmetric, centred block on a true grid** (owner, 20 Nov 2026); only photo prints are hand-placed.
 12. **Text over picture** only on the quiet part, with contrast 4.5:1 or better: shade the plate, never add a box behind captions.
 13. **Real things stay real:** people, documents, logos, products.
 14. **Halftone** in one ink, large cells; duotone is ink plus Azure, never sepia.
@@ -100,6 +101,9 @@ Licences and links: `docs/REPOS.md` in the team repo.
 - **20 Nov 2026, Film 4 "seven buyers": the owner kept the OLD piece** (`noir/film4/blocks/m56/index_v3.html`) over a rebuild made
   with this skill and the tile-grid template (`blocks/buyers_v2`). Old: straight white logo chips, the "four more" smaller beneath
   the named three, all above the caption band, and a big Azure `$26B` sliding in from the right with ghost trails. New: rounded cards
-  around the band, empty slots, the figure centred under the list with no trail, cards stepping back. The owner gave no reason.
-  **What to take from it:** do not rebuild a piece the owner already approved; a clean template version is not automatically
+  around the band, empty slots, the figure centred under the list with no trail, cards stepping back. The owner's reason: **symmetry and logo placement.** The old piece keeps all seven logos in one centred, symmetric block
+  (three large, four smaller directly beneath), with the number as a second centred element; the rebuild split the list across the
+  caption band and nudged each card off the grid.
+  **What to take from it:** logos and UI cards form **one symmetric, centred block, aligned on a true grid**; never split a list
+  across the caption band; hand-placed offsets and rotation are for photo prints only. Do not rebuild a piece the owner already approved; a clean template version is not automatically
   better than a piece with one distinctive move (the trailing figure). Offer a rebuild as stills first, next to the current frame.
