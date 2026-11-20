@@ -94,3 +94,12 @@ design-taste (frame checks, duration bands, cinematic-motion) · motion-primitiv
 hyperiux (block reveals, print pop) · better-design (card shadows, UI demo) · paper shaders (halftone, grain; parameters in
 digest-video 4) · trickle and ui-layouts (word builds, stacks) · the owner's seven references (print collage, sting, tiles).
 Licences and links: `docs/REPOS.md` in the team repo.
+
+## 7. Owner verdicts (newest first)
+
+- **20 Nov 2026, Film 4 "seven buyers": the owner kept the OLD piece** (`noir/film4/blocks/m56/index_v3.html`) over a rebuild made
+  with this skill and the tile-grid template (`blocks/buyers_v2`). Old: straight white logo chips, the "four more" smaller beneath
+  the named three, all above the caption band, and a big Azure `$26B` sliding in from the right with ghost trails. New: rounded cards
+  around the band, empty slots, the figure centred under the list with no trail, cards stepping back. The owner gave no reason.
+  **What to take from it:** do not rebuild a piece the owner already approved; a clean template version is not automatically
+  better than a piece with one distinctive move (the trailing figure). Offer a rebuild as stills first, next to the current frame.
