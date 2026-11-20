@@ -98,6 +98,18 @@ Licences and links: `docs/REPOS.md` in the team repo.
 
 ## 7. Owner verdicts (newest first)
 
+- **20 Nov 2026, APPROVED TEMPLATE "orbit"** (`templates/motion/orbit.html`): "yes, see, this is better", after three rejected
+  attempts. What was wrong before, in the owner's words: small round product photos "look very bad when you make them small";
+  the big-cut-out version was built on a guess ("rea video thing didn't give you proper instructions"); a clean poster-style
+  montage was "very easy". What was approved: the reference shot itself (hex_creatives, Elon reel, 2.7 to 4.6 s) rebuilt **layer
+  for layer**: ring sweep, head pop that keeps nodding, six badges popping with shock rings and a ring pulse, inner orbits with
+  travelling nodes, a turning "satellite", a ringed "moon", soft dots at several depths, a needle stand, a slow push and turn,
+  and the caption curving along the ring. **Lessons:** (1) `rea-video` without a vision model records pixel statistics only, so
+  pull dense frames of the exact shot (15 fps sheet plus four large frames) and list every layer before building; (2) do not
+  replace a reference shot with a simpler idea; "complex" means many small related things moving at once on one system;
+  (3) a photo that must be small needs help to read: a cut-out that overflows its disc, a pop, a shock ring; (4) build such
+  pieces as one Canvas 2D page the lemo-opuscar way (`render(t)` is a pure function of time). The curved caption is specific
+  to this template: everywhere else captions stay fixed mid-frame.
 - **20 Nov 2026, APPROVED STYLE "cut-out on a plate"** (the first two seconds of the Steve Jobs test, `tests/jobs-hex-build.py`
   shot s1): "I liked the first two seconds, that's more than enough for one of the styles". What it is: a **real photo of the
   person, cut out, printed black and white, no outline**, rising onto its mark (12 frames, soft landing) in front of a **blurred,

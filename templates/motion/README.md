@@ -14,6 +14,7 @@ captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid
 | `document-highlight.html` | says a number or claim that lives on a short, mostly visual document | the **real** document cropped to the one line (never a page of text), and where the figure is on it |
 | `tile-grid.html` | reads out a list (companies, products, people), then singles one out or says the number for the whole list | one image per name (`prints` for photos, `cards` for official logos); optional `figure` with `layout: above` |
 | `flash-sting.html` | needs a 1 to 2 s hook or turn, **once per film** | 4 to 8 stills; each gets a hard black-and-white, Azure halftone or window look |
+| `orbit.html` (**owner-approved**, 20 Nov 2026) | says "X made / owns / changed N things" | one cut-out of the subject, 4 to 6 pictures of the things (PNG cut-outs read best), optionally one small related object and one logo; the caption rides the ring, so add no other caption. A canvas page: `render(t)` draws any frame from time alone |
 
 They come from the owner's references (`docs/references/owner_refs_2026-11-20.md`): prints, white-outline cut-outs and marked
 documents, in our colours (Azure highlighter, not yellow).

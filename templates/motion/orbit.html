@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: orbit</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+@font-face { font-family: S; src: url("../../assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #D9DBE0; }
+canvas { display: block; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+</head><body>
+<div data-composition-id="main" data-width="1080" data-height="1920" data-duration="3.5"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script>
+/* ORBIT (owner-approved 20 Nov 2026). The orbit shot from the owner's reference (hex_creatives, Elon reel, 2.7-4.6 s), rebuilt
+   layer for layer: a thick Azure ring sweeps on, the subject pops into the middle and keeps nodding, the things that belong to
+   it pop onto the ring one by one (mirrored left and right, none under the caption), thin inner orbits carry travelling nodes,
+   a "satellite" turns across the top, a ringed "moon" bobs, soft dots drift at several depths, a needle stand holds the ring,
+   and the caption curves along the ring word by word. Use it for "X made / owns / changed N things".
+   This is the ONE template where the caption rides the picture instead of sitting mid-frame: do not add a second caption.
+   Built to lemo-opuscar's page contract: Canvas 2D, render(t) is a pure function of time, seeded randomness only.
+   Edit CFG only. Times are seconds. */
+const CFG = {
+  dur: 3.5,
+  centre: { src: './demo/character.png', size: 600 },             // a cut-out PNG; `size` = its longest side in px
+  items: [                                                        // 4 to 6; `a` = angle on the ring (0 = right, 90 = bottom), mirror them left and right;
+    { src: './demo/tiles/t1.jpg', a: 198, at: 0.62 },             // `at` = when it pops (alternate sides, end at the bottom)
+    { src: './demo/tiles/t2.jpg', a: -18, at: 0.86 },             // a PNG cut-out overflows its disc (best: it reads bigger);
+    { src: './demo/tiles/t3.jpg', a: 158, at: 1.10 },             // a JPG photo is clipped to the disc
+    { src: './demo/tiles/t4.jpg', a: 22,  at: 1.34 },
+    { src: './demo/tiles/t5.jpg', a: 118, at: 1.58 },
+    { src: './demo/tiles/t6.jpg', a: 62,  at: 1.82 },
+  ],
+  satellite: { src: './demo/tiles/t3.jpg', size: 124 },           // one small related object crossing the top (a PNG cut-out is best), or null
+  moon: { src: './demo/tiles/t5.jpg' },                           // one small related picture or logo in an Azure ring, or null
+  caption: [['The', 0.14], ['shop', 0.36], ['sells', 0.66], ['six', 1.30], ['things.', 1.62]],   // [word, the second it is heard]; keep it under about 36 characters
+};
+
+const DUR = CFG.dur, W = 1080, H = 1920, C = { x: 540, y: 905 }, R = 392, RW = 84, BR = 100, AZ = '#2E86FF', INK = '#0B0D12', TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - clamp(t), 3);
+const back = (t, s = 1.8) => { t = clamp(t) - 1; return 1 + t * t * ((s + 1) * t + s); };
+function mulberry(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rad = d => d * Math.PI / 180, isCut = s => /\.png(\?|$)/i.test(s);
+const ctx = document.getElementById('c').getContext('2d'), IMG = {};
+const rnd = mulberry(7), DOTS = Array.from({ length: 13 }, (_, i) => ({ x: rnd() * W, y: i < 6 ? 60 + rnd() * 330 : 1470 + rnd() * 400, r: 12 + rnd() * 26, d: .25 + rnd() * .75, vx: (rnd() - .5) * 26, vy: (rnd() - .5) * 14 }));
+const NODES = [{ r: 236, a0: 20, w: 46 }, { r: 236, a0: 200, w: 46 }, { r: 300, a0: 110, w: -30 }, { r: 300, a0: 300, w: -30 }];
+const SRCS = [CFG.centre.src, ...CFG.items.map(b => b.src), ...(CFG.satellite ? [CFG.satellite.src] : []), ...(CFG.moon ? [CFG.moon.src] : [])];
+
+function ground() {
+  const g = ctx.createRadialGradient(W / 2, H * .47, 120, W / 2, H * .5, 1150); g.addColorStop(0, '#EEEFF2'); g.addColorStop(.55, '#E2E4E8'); g.addColorStop(1, '#BFC2C9');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(20,24,32,.035)'; for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+}
+function softDot(x, y, r, a) { const g = ctx.createRadialGradient(x, y, r * .25, x, y, r * 1.35); g.addColorStop(0, `rgba(52,56,66,${a})`); g.addColorStop(1, 'rgba(52,56,66,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 1.4, 0, TAU); ctx.fill(); }
+function cut(src, x, y, size, rot = 0, shadow = 0) {             // a cut-out drawn whole, longest side = size, printed black and white
+  const im = IMG[src], k = size / Math.max(im.width, im.height);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.filter = 'grayscale(1) contrast(1.06)';
+  if (shadow) { ctx.shadowColor = 'rgba(0,0,0,.34)'; ctx.shadowBlur = shadow; ctx.shadowOffsetX = shadow * .35; ctx.shadowOffsetY = shadow * .6; }
+  ctx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); ctx.restore();
+}
+function disc(src, x, y, r, rot = 0) {                           // a photo clipped to a circle (cover fit), printed black and white
+  const im = IMG[src], k = 2 * r / Math.min(im.width, im.height);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.filter = 'grayscale(1) contrast(1.06)';
+  ctx.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); ctx.restore();
+}
+function arcText(t) {
+  const size = 76, r = 506, WORDS = CFG.caption; ctx.font = `italic ${size}px S`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#1B1E26';
+  const sp = ctx.measureText(' ').width * .9, wd = WORDS.map(w => [...w[0]].map(ch => ctx.measureText(ch).width - 1.5));
+  const total = wd.reduce((s, a) => s + a.reduce((x, y) => x + y, 0), 0) + sp * (WORDS.length - 1);
+  let cur = -Math.PI / 2 - total / r / 2;                         // the whole phrase is laid out once; words only fade in in place
+  WORDS.forEach((w, i) => {
+    const a = eo(seg(t, w[1], w[1] + .2)), rr = r - (1 - a) * 16;
+    [...w[0]].forEach((ch, j) => { const cw = wd[i][j], ang = cur + cw / 2 / r;
+      if (a > 0) { ctx.save(); ctx.translate(C.x + rr * Math.cos(ang), C.y + rr * Math.sin(ang)); ctx.rotate(ang + Math.PI / 2); ctx.globalAlpha = a; ctx.fillText(ch, 0, 0); ctx.restore(); }
+      cur += cw / r; });
+    cur += sp / r;
+  });
+}
+function render(t) {
+  t = clamp(t, 0, DUR); const u = t / DUR, B = CFG.items;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ground();
+  const cam = 1 + .05 * u, crot = rad(-1.1 + 1.9 * u);            // one slow push and turn for the whole world
+  DOTS.forEach(d => { const k = 1 + .05 * u * d.d * 2.2; softDot(C.x + (d.x + d.vx * t - C.x) * k, C.y + (d.y + d.vy * t - C.y) * k, d.r, .5 * d.d + .12); });
+  ctx.translate(C.x, C.y); ctx.scale(cam, cam); ctx.rotate(crot); ctx.translate(-C.x, -C.y);
+
+  const oa = eo(seg(t, .1, .7)); ctx.strokeStyle = 'rgba(40,46,58,.28)'; ctx.lineWidth = 2; ctx.setLineDash([3, 13]); ctx.lineDashOffset = -t * 26;   // outer orbit
+  ctx.beginPath(); ctx.arc(C.x, C.y, 668, rad(-160), rad(-160 + 140 * oa)); ctx.stroke(); ctx.setLineDash([]);
+  if (CFG.satellite) { const S = CFG.satellite, sa = rad(lerp(-121, -58, u)), sp = back(seg(t, .16, .5), 2.2), x = C.x + 668 * Math.cos(sa), y = C.y + 668 * Math.sin(sa);
+    if (sp > 0) { if (isCut(S.src)) cut(S.src, x, y, S.size * sp, rad(-24 + 34 * t), 14);
+      else { disc(S.src, x, y, S.size / 2 * sp, rad(-24 + 34 * t)); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, S.size / 2 * sp, 0, TAU); ctx.stroke(); } } }
+  if (CFG.moon) { const mp = back(seg(t, .3, .62), 2.4), mx = 128, my = 352 + 7 * Math.sin(t * 2.1);
+    if (mp > 0) { ctx.beginPath(); ctx.arc(mx, my, 50 * mp, 0, TAU); ctx.fillStyle = '#F4F5F7'; ctx.fill();
+      if (isCut(CFG.moon.src)) cut(CFG.moon.src, mx, my - 2, 52 * mp); else disc(CFG.moon.src, mx, my, 50 * mp);
+      ctx.lineWidth = 11 * mp; ctx.strokeStyle = AZ; ctx.beginPath(); ctx.arc(mx, my, 50 * mp, 0, TAU); ctx.stroke(); } }
+
+  const st = eo(seg(t, .24, .56)); if (st > 0) { const y0 = C.y + R + RW / 2 + 12; ctx.fillStyle = '#23262E'; ctx.beginPath(); ctx.moveTo(C.x, y0); ctx.lineTo(C.x + 13, y0 + 132 * st); ctx.lineTo(C.x - 13, y0 + 132 * st); ctx.closePath(); ctx.fill(); }   // needle stand
+
+  let pulse = 0; B.forEach(b => { if (t >= b.at) pulse += 9 * Math.exp(-(t - b.at) * 13); });               // the ring thickens for an instant at each landing
+  const sw = eo(seg(t, 0, .42)); ctx.strokeStyle = AZ; ctx.lineWidth = RW + pulse; ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.arc(C.x, C.y, R, -Math.PI / 2, -Math.PI / 2 + TAU * sw); ctx.stroke();
+  ctx.fillStyle = 'rgba(244,245,247,.55)'; ctx.beginPath(); ctx.arc(C.x, C.y, R - RW / 2 - pulse / 2, 0, TAU); ctx.fill();
+
+  [[236, .18], [300, .3]].forEach(([r, t0], i) => { const d = eo(seg(t, t0, t0 + .5)); ctx.strokeStyle = 'rgba(60,66,80,.42)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(C.x, C.y, r, rad(i ? 140 : -60), rad(i ? 140 : -60) + TAU * d * (i ? -1 : 1), !!i); ctx.stroke(); });
+  NODES.forEach((n, i) => { const s = back(seg(t, .45 + i * .09, .7 + i * .09), 2.5), a = rad(n.a0 + n.w * t); if (s <= 0) return;
+    ctx.beginPath(); ctx.arc(C.x + n.r * Math.cos(a), C.y + n.r * Math.sin(a), 12 * s, 0, TAU); ctx.fillStyle = '#F4F5F7'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(60,66,80,.6)'; ctx.stroke(); });
+
+  const hp = back(seg(t, .06, .44), 2.0);                         // the subject pops, then keeps nodding a little (the living thing)
+  if (hp > 0) cut(CFG.centre.src, C.x + 4 * Math.sin(t * 1.9), C.y - 6 + 7 * Math.sin(t * 2.6 + 1), CFG.centre.size * hp, rad(-7 * (1 - eo(seg(t, .06, .6))) + 2.4 * Math.sin(t * 2.2)), 22);
+
+  B.forEach((b, i) => {                                           // badges: shock ring, disc, picture
+    const q = t - b.at; if (q < 0) return; const a = rad(b.a), x = C.x + R * Math.cos(a), y = C.y + R * Math.sin(a);
+    const sh = seg(q, 0, .34); if (sh < 1) { ctx.strokeStyle = `rgba(46,134,255,${.8 * (1 - sh)})`; ctx.lineWidth = 6 * (1 - sh) + 1; ctx.beginPath(); ctx.arc(x, y, BR + 78 * eo(sh), 0, TAU); ctx.stroke(); }
+    const s = back(seg(q, 0, .3), 2.6) * (1 + .012 * Math.sin(t * 3 + i));
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(0,0,0,.36)'; ctx.shadowBlur = 20; ctx.shadowOffsetX = 7; ctx.shadowOffsetY = 12;
+    const g = ctx.createRadialGradient(-BR * .3, -BR * .35, BR * .1, 0, 0, BR); g.addColorStop(0, '#B9BEC8'); g.addColorStop(1, '#7B808C');
+    ctx.beginPath(); ctx.arc(0, 0, BR, 0, TAU); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    const tilt = -crot + rad((i % 2 ? 9 : -9) * (1 - eo(seg(q, 0, .5))));
+    if (isCut(b.src)) cut(b.src, x, y - 2, BR * 2 * 1.2 * s, tilt, 12); else disc(b.src, x, y, BR * s, tilt);
+    ctx.lineWidth = 8 * s; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, BR * s, 0, TAU);
+    if (!isCut(b.src)) ctx.stroke();                              // a clipped photo keeps a dark rim; a cut-out covers its disc and needs none
+  });
+
+  if (CFG.caption) arcText(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const v = ctx.createRadialGradient(W / 2, H / 2, 620, W / 2, H / 2, 1180); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.2)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+window.DUR = DUR; window.render = render; window.__duration = DUR; window.__seek = t => render(t);
+window.__ready = Promise.all([document.fonts.load('italic 76px S'), ...[...new Set(SRCS)].map(s => new Promise((ok, no) => { const im = new Image(); im.onload = () => { IMG[s] = im; ok(); }; im.onerror = () => no(new Error('missing ' + s)); im.src = s; }))])
+  .then(() => { window.READY = true; render(0); });
+</script></body></html>
