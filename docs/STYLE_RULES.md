@@ -48,7 +48,12 @@ account owner reject or approve it. When a rule and your taste disagree, follow 
 - Banned as mood: skylines for a country, smiling teams, AI brains and glows, binary rain, handshakes, lightbulbs, globes, arrows.
 - Sources: official channels (Anthropic, Amazon/AWS, Google, Microsoft, Nvidia, Nasdaq), creator uploads (YouTube creator clips are
   fine), NASA and government media (public domain; no logos), licensed stock. **Never** news-broadcast frames or chyrons, burned-in
-  subtitles, watermarks, feature-film scenes, AI imagery, a stock actor passed off as a real person.
+  subtitles, watermarks, AI imagery, a stock actor passed off as a real person.
+- **Famous film scenes (allowed from 20 Nov 2026, owner's decision):** a recognisable scene can carry context or a metaphor the way
+  the Rocky reference reel does. Rules: the audience must read it as *the film* (a famous scene, not an obscure clip standing in for
+  a real event, which is why the Blackhat clip was pulled from Film 4); about 2 s per clip; graded like everything else; film and
+  studio listed in the credits. Risk to know: this is not licensed footage, and studios can claim, mute or block a reel on Instagram
+  and YouTube. For a client reel or an ad, ask the owner first.
 - **The stock gate:** entity sheet, 2 to 3 candidates per span, an independent judge subagent scores them (it sees only the line, the
   candidates and `skills/stock-picker/SKILL.md`), then show a contact sheet with a keep/cut table. Build motion only after approval.
   We skipped this once (a Wall Street street-sign photo, a generic CPU) and the whole piece was rejected.

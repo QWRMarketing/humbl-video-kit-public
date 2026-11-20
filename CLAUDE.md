@@ -8,8 +8,9 @@ workflow, the look, and what we learned from each rejected and approved version.
 2. **Captions never move sideways.** Lay the whole phrase out from its first frame and fade each word in place (`Cap` in
    `kino/film4/founded.tsx`). Never render only the words spoken so far.
 3. **One accent: HUMBL Azure `#2E86FF`.** No red-dominant frames. Official logos stay unrestyled.
-4. **Footage is the thing the voice names**, never a stand-in. No news-broadcast frames, channel logos, burned-in text, feature-film
-   scenes or AI imagery. 9:16 means vertical-native footage first; a landscape clip gets a tracked full-height pan, never a centre crop.
+4. **Footage is the thing the voice names**, never a stand-in. No news-broadcast frames, channel logos, burned-in text or AI imagery.
+   **Famous film scenes are allowed as context** (owner, 20 Nov 2026): only scenes the viewer recognises as that film, about 2 s or
+   less each, never passed off as real footage of the event being described, and logged in the credits. 9:16 means vertical-native footage first; a landscape clip gets a tracked full-height pan, never a centre crop.
 5. **Motion looks hand-made.** About 10 to 15 s of motion per 65 s, always on real footage plates (blurred, darkened), never on a flat
    page or black. Read `skills/motionmaxxing/house/humbl/GUARDRAILS.md` first.
 6. **Stock gate.** Entity sheet, 2 to 3 candidates per span, an independent judge scores them, the owner approves a board, and only then

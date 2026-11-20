@@ -65,12 +65,13 @@ mask. Useful for a **hook or sting**, and it shares our halftone and "small wind
 
 | Reference does | Our rule today | Options |
 |---|---|---|
-| Captions move around the frame, often in the top third | captions only at 49 % height, nothing in the top or bottom 20 % | keep ours, or allow "caption follows the subject" inside the 20 to 80 % band |
+| Captions move around the frame, often in the top third | captions only at 49 % height, nothing in the top or bottom 20 % | **Decided 20 Nov 2026 (owner): keep ours. Captions stay fixed mid-frame.** |
 | Yellow highlighter bar and yellow words | one accent, HUMBL Azure | translate to an Azure highlighter bar (we already box one phrase per film) |
 | Name tag under a portrait | no name tags; the voice names people | keep ours |
 | Light serif italic for the whole caption | Heros bold for key words, serif italic for connectors | keep ours, or allow all-serif on archival sections |
 | 1.7 to 2.8 s shots | @founded rhythm, 0.67 to 0.85 s median | slower pace only on print and document shots |
 | Flat colour or plain white grounds (D, F) | motion always on a footage plate | paper and print grounds count as "real material"; flat mint does not |
-| Feature-film frames (C uses Rocky) | no feature-film scenes | keep ours |
+| Feature-film frames (C uses Rocky) | no feature-film scenes | **Decided 20 Nov 2026 (owner): allowed.** Famous, recognisable scenes as context, about 2 s each, never a stand-in for a real event, credited (`docs/STYLE_RULES.md` section 4) |
 
-Until the owner picks, build with section 3 and follow `CLAUDE.md` unchanged.
+The other rows are still open. Until the owner picks, build with section 3 and follow `CLAUDE.md` unchanged.
+Templates built from these references are in `templates/motion/`.
