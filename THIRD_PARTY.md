@@ -22,3 +22,4 @@ the account that downloaded them), the Akira Expanded font, API keys.
 | File | Source | Licence | Note |
 |---|---|---|---|
 | `templates/motion/demo/mac.png` | Wikimedia Commons, "Macintosh 128k transparency.png" by User:Grm wnr (from "Macintosh 128k.jpg") | CC BY-SA 3.0 | made black and white and trimmed; this copy is under the same licence. Demo only: a film that shows it must credit it, so use your own cleared photo in a real film |
+| `templates/motion/data/map.js` | Natural Earth 1:50m countries (naturalearthdata.com, via github.com/nvkelso/natural-earth-vector) | public domain | outer rings only, two decimals; rebuild with `templates/motion/data/map_prep.py` |

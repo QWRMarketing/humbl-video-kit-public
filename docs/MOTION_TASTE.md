@@ -98,6 +98,13 @@ Licences and links: `docs/REPOS.md` in the team repo.
 
 ## 7. Owner verdicts (newest first)
 
+- **20 Nov 2026, APPROVED TEMPLATE "route map"** (`templates/motion/route-map.html`): the third reference rebuild, approved on
+  the first showing. The map shot of the telex reel (33.6 to 37.5 s): hard cuts between city close-ups (big dot, big name on a
+  pale strip, the map turned a few degrees), great-circle routes growing out of a hub and landing with a pulse ring, then a
+  pull-back to a wide view where routes land on city after city; a thin printed network and unnamed dots so no view is empty.
+  Accepted house changes: cool paper and Azure routes, caption fixed mid-frame on a soft pale patch with the focused city
+  above it. **City names on the map were accepted** as part of the picture: this is the one place besides the orbit caption
+  where words sit in the piece. Facts on a map (which cities) need a source before a film ships.
 - **20 Nov 2026, APPROVED TEMPLATE "blueprint build"** (`templates/motion/blueprint-build.html`): the second reference rebuild,
   approved on the first showing ("yes"). The blueprint shot of the shopping-cart reel (15 to 20 s) with the first Macintosh: two
   drawing sheets fly in and leave, a card lands, eight parts wait in a tray below and fly up one by one, each leaving a dashed

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: route map</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+@font-face { font-family: S; src: url("../../assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+@font-face { font-family: Hb; src: url("../../assets/fonts/texgyreheros-bold.otf"); font-weight: 700; }
+html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #E3E5E9; }
+canvas { display: block; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+</style>
+</head><body>
+<div data-composition-id="main" data-width="1080" data-height="1920" data-duration="4"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script src="./data/map.js"></script>
+<script>
+/* ROUTE MAP (owner-approved 20 Nov 2026). The map shot from the owner's reference (hex_creatives, telex reel, 33.6-37.5 s),
+   rebuilt layer for layer: a printed-style map; fast hard cuts between city close-ups (big dot, big name on a pale strip, the map
+   turned a few degrees); routes that grow out of the hub and land on each city with a pulse ring; then a pull-back to a wide
+   view where routes land on city after city. A thin printed network and small unnamed dots keep every view busy.
+   Use it for "from one place to many places": reach, expansion, a network.
+   A canvas page after lemo-opuscar's contract: render(t) draws any frame from time alone, and every dot, name and route goes
+   through ONE world-to-screen function (w2s). Map: Natural Earth 1:50m (public domain) in data/map.js, Miller projection;
+   routes are true great circles. The caption stays fixed mid-frame on a soft pale patch; focused cities sit above it.
+   City names are part of the map: this template is allowed to show them. Add no other words.
+   Edit CFG only. Check every city against a source before a film ships: the demo list is from memory.
+   For another story also change X / NET / SMALL below (the printed network and the unnamed dots). */
+const CFG = {
+  dur: 4,
+  hub: { name: 'LOS ALTOS', lon: -122.11, lat: 37.38 },
+  // close-ups, in order: [city, from second, to second, turn in degrees]; the last one is held, then the camera pulls back
+  closeups: [['LOS ALTOS', 0, .5, -5], ['LONDON', .5, .83, 4], ['DUBAI', .83, 1.16, -3], ['TOKYO', 1.16, 1.9, 5]],
+  wide: { lon: 127.5, lat: 8.2, scale: 950, from: 1.9, to: 3.15 },   // the view the camera pulls back to
+  cities: [                                                         // name, lon, lat, the second its route lands, label side
+    ['LONDON', -0.13, 51.51, .58, 'r'], ['DUBAI', 55.27, 25.20, .90, 'r'], ['TOKYO', 139.69, 35.69, 1.27, 'r'],
+    ['SEOUL', 126.98, 37.57, 2.45, 'r'], ['BEIJING', 116.40, 39.90, 2.55, 'l'], ['SHANGHAI', 121.47, 31.23, 2.65, 'r'],
+    ['TAIPEI', 121.56, 25.03, 2.75, 'r'], ['HONG KONG', 114.17, 22.32, 2.85, 'l'], ['BANGKOK', 100.50, 13.76, 2.95, 'r'],
+    ['SINGAPORE', 103.82, 1.35, 3.05, 'r'], ['SYDNEY', 151.21, -33.87, 3.15, 'l'],
+  ],
+  caption: [
+    { a: 0, b: 1.9, w: [['From', .08, 0], ['one', .25, 0], ['garage', .42, 1], ['in', .9, 0], ['California', 1.05, 1]] },
+    { a: 1.9, b: 4.1, w: [['to', 2.0, 0], ['stores', 2.15, 1], ['across', 2.5, 0], ['the', 2.7, 0], ['world.', 2.85, 1]] },
+  ],
+};
+const DUR = CFG.dur, W = 1080, H = 1920, AZ = '#2E86FF', INK = '#0B0D12', TAU = Math.PI * 2, D = Math.PI / 180;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, seg = (t, a, b) => clamp((t - a) / (b - a));
+const eo = t => 1 - Math.pow(1 - clamp(t), 3), eio = t => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const back = (t, s = 1.8) => { t = clamp(t) - 1; return 1 + t * t * ((s + 1) * t + s); };
+const track = (keys, t) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) return lerp(keys[i - 1][1], keys[i][1], (t - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])); return keys[keys.length - 1][1]; };
+const miller = lat => 1.25 * Math.log(Math.tan(Math.PI / 4 + .4 * lat * D));
+const ctx = document.getElementById('c').getContext('2d');
+
+// rings projected once
+const RINGS = window.MAP.map(r => { const f = r[4], p = new Float32Array(f.length); for (let i = 0; i < f.length; i += 2) { p[i] = f[i] * D; p[i + 1] = miller(f[i + 1]); } return { x0: r[0] * D, x1: r[2] * D, y0: miller(r[1]), y1: miller(r[3]), p }; });
+// great circles from the hub, with longitude kept continuous (no jump at the date line)
+function route(a, b, n = 110) { const v = (lon, lat) => [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)], A = v(a.lon, a.lat), B = v(b.lon, b.lat);
+  const w = Math.acos(clamp(A[0] * B[0] + A[1] * B[1] + A[2] * B[2], -1, 1)), out = []; let prev = a.lon;
+  for (let i = 0; i <= n; i++) { const f = i / n, s0 = Math.sin((1 - f) * w) / Math.sin(w), s1 = Math.sin(f * w) / Math.sin(w), x = s0 * A[0] + s1 * B[0], y = s0 * A[1] + s1 * B[1], z = s0 * A[2] + s1 * B[2];
+    let lon = Math.atan2(y, x) / D; const lat = Math.asin(clamp(z, -1, 1)) / D; while (lon - prev > 180) lon -= 360; while (lon - prev < -180) lon += 360; prev = lon; out.push([lon, lat]); }
+  return out; }
+const CITY = CFG.cities.map(c => { const pts = route(CFG.hub, { lon: c[1], lat: c[2] }), T = c[3];
+  const keys = T < .8 ? [[.05, 0], [.42, .1], [.5, .88], [T, 1]] : T < 2 ? [[.05, 0], [.42, .1], [T - .28, .9], [T, 1]] : [[.05, 0], [.42, .1], [2.0, .8], [T, 1]];
+  return { name: c[0], rl: c[1], lon: pts[pts.length - 1][0], lat: c[2], T, side: c[4], keys, pp: pts.map(p => [p[0] * D, miller(p[1])]) }; });
+const X = { NYC: [-74, 40.7], SAO: [-46.6, -23.5], PAR: [2.35, 48.86], BER: [13.4, 52.5], MIL: [9.19, 45.46], IST: [28.98, 41.0], BOM: [72.88, 19.08], MEX: [-99.1, 19.4], TOR: [-79.4, 43.65], CHI: [-87.6, 41.9],
+  LON: [-.13, 51.51], DXB: [55.27, 25.2], TYO: [139.69, 35.69], SEL: [126.98, 37.57], PEK: [116.4, 39.9], SHA: [121.47, 31.23], HKG: [114.17, 22.32], BKK: [100.5, 13.76], SIN: [103.82, 1.35], SYD: [151.21, -33.87], HUB: [-122.11, 37.38] };
+// the printed network: thin ink routes between stores, there from the first frame (the Azure routes grow on top of it)
+const NET = ['LON-NYC', 'NYC-SAO', 'LON-DXB', 'PAR-DXB', 'LON-IST', 'IST-DXB', 'BER-TYO', 'DXB-BOM', 'DXB-SIN', 'BOM-SIN', 'BOM-HKG', 'SIN-SYD', 'TYO-SYD', 'TYO-SEL', 'PEK-TYO', 'SHA-TYO', 'HKG-SIN', 'BKK-HKG', 'HUB-NYC', 'HUB-MEX', 'MEX-SAO', 'HUB-CHI', 'TOR-LON', 'MIL-DXB', 'SEL-SIN', 'PEK-BKK', 'TYO-HKG', 'LON-BOM', 'SYD-HUB', 'TYO-CHI']
+  .map(k => { const [a, b] = k.split('-').map(n => X[n]); return route({ lon: a[0], lat: a[1] }, { lon: b[0], lat: b[1] }, 64).map(p => [p[0] * D, miller(p[1])]); });
+const SMALL = ['NYC', 'SAO', 'PAR', 'BER', 'MIL', 'IST', 'BOM', 'MEX', 'TOR', 'CHI'].map(n => X[n]);
+const HUB = { name: CFG.hub.name, lon: CFG.hub.lon, lat: CFG.hub.lat, T: .04, side: 'r' };
+const byName = n => n === HUB.name ? HUB : CITY.find(c => c.name === n);
+const LAST = byName(CFG.closeups[CFG.closeups.length - 1][0]), wideLon = LAST.lon - (LAST.rl ?? LAST.lon) + CFG.wide.lon;       // the wide view sits in the same copy of the map as Tokyo
+
+function camera(t) {
+  const C = CFG.closeups, Wd = CFG.wide; let i = C.findIndex(s => t >= s[1] && t < s[2]); if (i < 0) i = C.length - 1;
+  const s = C[i], c = byName(s[0]), u = seg(t, s[1], s[2]);
+  const close = { x: (c.lon + 3.2 + .5 * u) * D, y: miller(c.lat) - 330 / 3300, S: 3300 * (1 + .05 * u), rot: s[3] * D };
+  if (t < Wd.from) return close;
+  const k = eio(seg(t, Wd.from, Wd.to)), push = 1 + .025 * seg(t, Wd.to, DUR);
+  return { x: lerp(close.x, wideLon * D, k), y: lerp(close.y, miller(Wd.lat), k), S: Math.exp(lerp(Math.log(close.S), Math.log(Wd.scale), k)) * push, rot: lerp(close.rot, 0, k) };
+}
+let CAM;                                                           // the one world-to-screen function
+const w2s = (lon, lat) => { const dx = (lon * D - CAM.x) * CAM.S, dy = -(miller(lat) - CAM.y) * CAM.S, c = Math.cos(CAM.rot), s = Math.sin(CAM.rot); return [540 + dx * c - dy * s, 960 + dx * s + dy * c]; };
+
+function caption(t) {
+  CFG.caption.forEach(p => { if (t < p.a || t >= p.b) return; const f = n => n ? '700 62px Hb' : 'italic 70px S', gap = 15;
+    const ws = p.w.map(w => { ctx.font = f(w[2]); return ctx.measureText(w[0]).width; }), total = ws.reduce((s, x) => s + x, 0) + gap * (ws.length - 1); let x = 540 - total / 2;
+    const out = 1 - seg(t, p.b - .1, p.b - .02), on = eo(seg(t, p.a, p.a + .15)) * out;
+    ctx.save(); ctx.filter = 'blur(16px)'; ctx.globalAlpha = .9 * on; ctx.fillStyle = '#EDEEF1'; ctx.beginPath(); ctx.roundRect(x - 44, 962 - 78, total + 88, 118, 30); ctx.fill(); ctx.restore();   // a soft pale patch so the words read over the map
+    p.w.forEach((w, i) => { const a = eo(seg(t, w[1] - .04, w[1] + .17)) * out; if (a > 0) { ctx.font = f(w[2]); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.globalAlpha = a; ctx.fillText(w[0], x, 962 + (1 - a) * 8); ctx.globalAlpha = 1; } x += ws[i] + gap; }); });
+}
+function render(t) {
+  t = clamp(t, 0, DUR); CAM = camera(t); const z = CAM.S / 950;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#E6E8EC'; ctx.fillRect(0, 0, W, H);
+
+  ctx.save(); ctx.translate(540, 960); ctx.rotate(CAM.rot); ctx.scale(CAM.S, -CAM.S); ctx.translate(-CAM.x, -CAM.y);
+  const rad = 1250 / CAM.S;
+  ctx.strokeStyle = 'rgba(70,78,96,.14)'; ctx.lineWidth = 1 / CAM.S;                                                             // graticule every 15 degrees
+  for (let m = Math.floor((CAM.x - rad) / (15 * D)); m <= Math.ceil((CAM.x + rad) / (15 * D)); m++) { ctx.beginPath(); ctx.moveTo(m * 15 * D, CAM.y - rad); ctx.lineTo(m * 15 * D, CAM.y + rad); ctx.stroke(); }
+  for (let la = -75; la <= 75; la += 15) { const y = miller(la); if (Math.abs(y - CAM.y) < rad) { ctx.beginPath(); ctx.moveTo(CAM.x - rad, y); ctx.lineTo(CAM.x + rad, y); ctx.stroke(); } }
+  ctx.fillStyle = '#D3D6DC'; ctx.strokeStyle = '#6B7282'; ctx.lineWidth = 1.25 * Math.pow(z, .45) / CAM.S; ctx.lineJoin = 'round';
+  for (const sh of [-TAU, 0, TAU]) for (const r of RINGS) {                                                                      // land, in the copies of the map that are in view
+    if (r.x1 + sh < CAM.x - rad || r.x0 + sh > CAM.x + rad || r.y1 < CAM.y - rad || r.y0 > CAM.y + rad) continue;
+    const p = r.p; ctx.beginPath(); ctx.moveTo(p[0] + sh, p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i] + sh, p[i + 1]); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(52,58,74,.38)'; ctx.lineWidth = 1.5 * Math.pow(z, .4) / CAM.S;
+  for (const sh of [-TAU, 0, TAU]) NET.forEach(n => { ctx.beginPath(); ctx.moveTo(n[0][0] + sh, n[0][1]); for (let i = 1; i < n.length; i++) ctx.lineTo(n[i][0] + sh, n[i][1]); ctx.stroke(); });
+  ctx.strokeStyle = AZ; ctx.lineWidth = 3.2 * Math.pow(z, .4) / CAM.S; ctx.lineCap = 'round'; ctx.globalAlpha = .92;             // routes: true great circles, growing from the hub
+  CITY.forEach(c => { const pr = track(c.keys, t), n = c.pp.length - 1, e = pr * n; if (pr <= 0) return; ctx.beginPath(); ctx.moveTo(c.pp[0][0], c.pp[0][1]);
+    for (let i = 1; i <= Math.floor(e); i++) ctx.lineTo(c.pp[i][0], c.pp[i][1]);
+    const i = Math.floor(e), f = e - i; if (i < n) ctx.lineTo(lerp(c.pp[i][0], c.pp[i + 1][0], f), lerp(c.pp[i][1], c.pp[i + 1][1], f)); ctx.stroke(); });
+  ctx.restore();
+
+  const dotR = 11 * Math.pow(z, 1.08), fs = 37 * Math.pow(z, .7);                                                              // dots and names, sized from the zoom
+  ctx.fillStyle = '#3A3F4B'; for (const sh of [-360, 0, 360]) SMALL.forEach(p => { const [x, y] = w2s(p[0] + sh, p[1]); if (x > -60 && x < W + 60 && y > -60 && y < H + 60) { ctx.beginPath(); ctx.arc(x, y, dotR * .55, 0, TAU); ctx.fill(); } });
+  [HUB, ...CITY].forEach(c => { const q = t - c.T; if (q < 0) return; const [x, y] = w2s(c.lon, c.lat); if (x < -500 || x > W + 500 || y < -300 || y > H + 300) return;
+    const hub = c === HUB, pop = back(seg(q, 0, .22), 2.4), sh = seg(q, 0, .4);
+    if (sh < 1) { ctx.strokeStyle = `rgba(46,134,255,${.85 * (1 - sh)})`; ctx.lineWidth = (5 * (1 - sh) + 1) * Math.pow(z, .5); ctx.beginPath(); ctx.arc(x, y, dotR * (1.2 + 2.6 * eo(sh)), 0, TAU); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(x, y, dotR * pop * (hub ? 1.25 : 1), 0, TAU); ctx.fillStyle = hub ? AZ : '#22252D'; ctx.fill();
+    if (hub) { ctx.lineWidth = dotR * .28; ctx.strokeStyle = '#F4F5F7'; ctx.stroke(); }
+    const la = eo(seg(q, .02, .15)); if (la <= 0) return;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(CAM.rot); ctx.globalAlpha = la; ctx.font = `700 ${fs}px Hb`; ctx.letterSpacing = `${fs * .045}px`; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(c.name).width, gap = dotR * 1.5 + fs * .35, left = c.side === 'l', x0 = left ? -gap - tw : gap;
+    ctx.fillStyle = 'rgba(241,242,245,.86)'; ctx.beginPath(); ctx.roundRect(x0 - fs * .3, -fs * .68, tw + fs * .6, fs * 1.36, fs * .18); ctx.fill();
+    ctx.fillStyle = '#1B1E26'; ctx.textAlign = 'left'; ctx.fillText(c.name, x0, fs * .05); ctx.restore(); });
+
+  ctx.fillStyle = 'rgba(20,24,32,.03)'; for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);                                 // print texture
+  caption(t);
+  const v = ctx.createRadialGradient(W / 2, H / 2, 560, W / 2, H / 2, 1180); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+window.DUR = DUR; window.render = render; window.__duration = DUR; window.__seek = t => render(t);
+window.__ready = Promise.all([document.fonts.load('italic 70px S'), document.fonts.load('700 62px Hb')]).then(() => { window.READY = true; render(0); });
+</script></body></html>
