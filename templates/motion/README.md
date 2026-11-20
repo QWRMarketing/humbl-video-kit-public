@@ -11,7 +11,7 @@ captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid
 | `cutout-on-stage.html` | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
 | `framed-print.html` | names a place, an era, a moment | one photo (optionally a second that slides in underneath) |
 | `document-highlight.html` | says a number or a claim | the **real** document as an image, and where the figure is on it |
-| `tile-grid.html` | reads out a list (companies, products, people) and then singles one out | one image per name (`prints` for photos, `cards` for official logos) |
+| `tile-grid.html` | reads out a list (companies, products, people), then singles one out or says the number for the whole list | one image per name (`prints` for photos, `cards` for official logos); optional `figure` with `layout: above` |
 | `flash-sting.html` | needs a 1 to 2 s hook or turn, **once per film** | 4 to 8 stills; each gets a hard black-and-white, Azure halftone or window look |
 
 They come from the owner's references (`docs/references/owner_refs_2026-11-20.md`): prints, white-outline cut-outs and marked
