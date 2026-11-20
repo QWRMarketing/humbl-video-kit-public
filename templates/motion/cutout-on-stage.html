@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: cut-out on a stage</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="./kit.css">
+</head><body>
+<div id="main"></div>
+<script src="../../skills/motionmaxxing/runtime/vendor/gsap.min.js"></script>
+<script src="../../skills/motionmaxxing/runtime/motion.js"></script>
+<script src="./kit.js"></script>
+<script>
+/* CUT-OUT ON A STAGE. A person or object cut out of a photo, thin white outline, standing on a dark stage (or paper, or a blurred
+   footage plate), rising onto its mark as the voice names it. Use it to introduce a person or thing. Edit CFG only.
+   Cut-outs are transparent PNGs (rembg, or scripts/gpt_image.sh --transparent). Real people: real photos only. */
+const CFG = {
+  frames: 72,                       // length at 24 fps (3 s). Match it to the caption window it sits under.
+  ground: './demo/scene.jpg',       // a still of the place (blurred and darkened for you) | 'stage' | 'paper'. Prefer a real place: a bare stage reads empty.
+  outline: true,                    // thin white outline around each cut-out
+  items: [                          // one or more cut-outs, back to front. `at` = the frame its word is heard.
+    { src: './demo/character.png', height: 1240, x: 540, feet: 1700, at: 2, from: 'below' },
+    // { src: './demo/prop.png', height: 520, x: 830, feet: 1700, at: 22, from: 'right' },
+  ],
+};
+
+const main = document.getElementById('main');
+const isPlate = !['stage', 'paper'].includes(CFG.ground);
+main.innerHTML =
+  (isPlate ? `<div class="g-plate mono" id="ground" style="background-image:url(${CFG.ground})"></div>` : `<div class="g-${CFG.ground}" id="ground"></div>`) +
+  CFG.items.map((it, i) =>
+    `<div class="floor-shadow" id="sh${i}" style="left:${it.x - it.height * .2}px;top:${it.feet - 26}px;width:${it.height * .4}px;height:54px"></div>` +
+    `<div class="cut${CFG.outline ? '' : ' plain'}" id="it${i}" style="left:${it.x}px;top:${it.feet - it.height}px;height:${it.height}px;transform:translateX(-50%);transform-origin:50% 100%"><img src="${it.src}"></div>`).join('') +
+  `<div class="vig${CFG.ground === 'paper' ? ' soft' : ''}"></div>` + Kit.grain() + Kit.guide();
+
+const M = Kit.film(CFG.frames);
+Kit.drift(M, '#ground', CFG.frames, 1.03, 1.09);                 // the one living thing while the frame holds
+CFG.items.forEach((it, i) => {
+  // GSAP owns the transform, so centre with xPercent instead of the inline translateX
+  gsap.set('#it' + i, { xPercent: -50, x: 0, transform: 'none' });
+  if (it.from === 'below' || !it.from) Kit.rise(M, '#it' + i, it.at);
+  else Kit.land(M, '#it' + i, it.at, { dir: it.from, rot: 0, spin: it.from === 'right' ? 2 : -2 });
+  M.kf('#sh' + i, 'opacity', [[0, 0], [it.at + 3, 0], [it.at + 11 + (i % 2) * 2, .85, 'softLand']]);   // the shadow arrives as the feet land
+  // after landing, the hero (first item) leans in very slowly; later items stay still (only one thing drifts)
+  if (i === 0) M.kf('#it0', 'scale', [[it.at + 12, 1], [CFG.frames, 1.035, 'cruise']]);
+});
+window.__ready = Motion.loaded();
+</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: framed print</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="./kit.css">
+</head><body>
+<div id="main"></div>
+<script src="../../skills/motionmaxxing/runtime/vendor/gsap.min.js"></script>
+<script src="../../skills/motionmaxxing/runtime/motion.js"></script>
+<script src="./kit.js"></script>
+<script>
+/* Size the print to fill the frame (about 0.8 of the width): a small card on an empty ground reads as a slide. */
+/* FRAMED PRINT. A photograph as a physical print with a white border, dropped onto a paper ground (or a dark stage), with an
+   optional second print sliding in underneath. Use it for a place, an era or a person the voice has just named: no name tag.
+   Edit CFG only. Photos print in black and white by default (set colour: true for a present-day shot). */
+const CFG = {
+  frames: 72,
+  ground: 'paper',                  // 'paper' | 'stage' | a path to a footage still
+  print: { src: './demo/scene.jpg', w: 900, h: 1060, cx: 540, cy: 830, rot: -1.6, at: 0, frame: true, colour: false },
+  under: null,                      // e.g. { src: './demo/other.jpg', w: 520, h: 640, cx: 760, cy: 1180, rot: 3.2, at: 26 }
+  shade: .48,                       // darkens the print's lower half so a white caption reads over it (0 to .6)
+};
+
+const P = CFG.print, U = CFG.under;
+const isPlate = !['stage', 'paper'].includes(CFG.ground);
+const printHTML = (p, id) =>
+  `<div class="print${p.frame ? ' frame' : ''}" id="${id}" style="left:${p.cx - p.w / 2}px;top:${p.cy - p.h / 2}px;width:${p.w}px;height:${p.h}px">` +
+  `<div style="position:relative;width:100%;height:100%;overflow:hidden"><img id="${id}img" src="${p.src}" style="${p.colour ? 'filter:none' : ''}">` +
+  `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,${CFG.shade}) 100%)"></div></div></div>`;
+document.getElementById('main').innerHTML =
+  (isPlate ? `<div class="g-plate" id="ground" style="background-image:url(${CFG.ground})"></div>` : `<div class="g-${CFG.ground}" id="ground"></div>`) +
+  (U ? printHTML(U, 'under') : '') + printHTML(P, 'print') +
+  `<div class="vig${CFG.ground === 'paper' ? ' soft' : ''}"></div>` + Kit.grain() + Kit.guide();
+
+const M = Kit.film(CFG.frames);
+Kit.land(M, '#print', P.at, { dir: 'above', rot: P.rot, spin: -2.2, scale: 1.09, frames: 12 });   // dropped onto the table from above
+M.kf('#printimg', 'scale', [[0, 1.0], [CFG.frames, 1.07, 'cruise']]);                                // the picture inside pushes in: the one drift
+if (U) Kit.land(M, '#under', U.at, { dir: 'right', rot: U.rot, spin: 2.4, scale: 1.04, frames: 10 });
+window.__ready = Motion.loaded();
+</script></body></html>

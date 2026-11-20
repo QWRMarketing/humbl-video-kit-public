@@ -1,0 +1,55 @@
+/* HUMBL motion templates: shared look. 1080x1920, 24 fps. No text lives in a template: captions come from the caption kit.
+   Grounds are paper, a dark stage, or a blurred footage plate. One accent: Azure. Light always from the top-left. */
+@font-face { font-family: H; src: url("../../assets/fonts/texgyreheros-bold.otf"); font-weight: 700; }
+@font-face { font-family: S; src: url("../../assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+:root { --azure: #2E86FF; --paper: #F3F4F6; --ink: #0B0D12; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #06070B; }
+#main { position: absolute; inset: 0; overflow: hidden; }
+.L { position: absolute; }
+
+/* grounds */
+.g-paper { position: absolute; inset: -40px; background:
+  radial-gradient(ellipse 80% 60% at 42% 36%, #FBFCFD 0%, #F0F1F4 52%, #DCDFE5 100%); }
+.g-stage { position: absolute; inset: -40px; background:
+  radial-gradient(ellipse 70% 46% at 44% 40%, #2A2D35 0%, #15171C 46%, #08090C 100%); }
+.g-desk { position: absolute; inset: -40px; background:
+  radial-gradient(ellipse 85% 60% at 38% 30%, #3A332C 0%, #231F1B 55%, #100E0C 100%); }
+.g-plate { position: absolute; inset: -70px; background-size: cover; background-position: center;
+  filter: blur(10px) brightness(.34) saturate(.85) contrast(1.1); }
+.g-plate.mono { filter: blur(9px) brightness(.46) grayscale(1) contrast(1.08); }
+/* light pool: the top of the frame is lit, the caption band and below fall into shadow, so white captions read */
+.falloff { position: absolute; inset: 0; pointer-events: none; }
+.vig { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 88% 76% at 50% 48%, rgba(0,0,0,0) 46%, rgba(0,0,0,.62) 100%); }
+.vig.soft { background: radial-gradient(ellipse 92% 80% at 50% 48%, rgba(0,0,0,0) 55%, rgba(20,22,28,.30) 100%); }
+
+/* film grain and dust: one static layer on top of everything (the finish in the edit adds scanlines and fringe) */
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; }
+.grain svg { width: 100%; height: 100%; display: block; }
+
+/* a physical print: white border, soft shadow down-right (light from top-left) */
+.print { position: absolute; background: #FBFBF9; padding: 18px; box-shadow: 10px 16px 34px rgba(0,0,0,.42), 2px 3px 6px rgba(0,0,0,.30); }
+.print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06) brightness(.98); }
+.print.frame { padding: 26px; background: linear-gradient(135deg, #FFFFFF, #ECEBE6); }
+
+/* a cut-out with a thin white outline (hex-style), standing on a stage */
+.cut { position: absolute; }
+.cut img { display: block; height: 100%; width: auto;
+  filter: grayscale(1) contrast(1.05)
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(14px 18px 22px rgba(0,0,0,.55)); }
+.cut.plain img { filter: drop-shadow(14px 18px 22px rgba(0,0,0,.55)); }
+.floor-shadow { position: absolute; border-radius: 50%; background: rgba(0,0,0,.6); filter: blur(22px); }
+
+/* Azure highlighter over a region of a document (multiply so the ink shows through), and a hand-drawn ring */
+.hl { position: absolute; background: var(--azure); mix-blend-mode: multiply; opacity: .78; transform-origin: 0 50%; border-radius: 3px; }
+.ring { position: absolute; overflow: visible; }
+.ring path { fill: none; stroke: var(--azure); stroke-width: 7; stroke-linecap: round; }
+
+/* dev only: add ?guide=1 to the URL to see the caption band (44-54 %) and the no-text zones (top and bottom 20 %) */
+.guide { position: absolute; inset: 0; pointer-events: none; display: none; }
+.guide i { position: absolute; left: 0; right: 0; }
+.guide .band { top: 44%; height: 10%; background: rgba(46,134,255,.22); border: 2px dashed rgba(46,134,255,.8); }
+.guide .top { top: 0; height: 20%; background: rgba(255,60,60,.14); }
+.guide .bot { bottom: 0; height: 20%; background: rgba(255,60,60,.14); }

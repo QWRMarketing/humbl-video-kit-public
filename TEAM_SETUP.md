@@ -72,7 +72,7 @@ codex features list         # image_generation must say true
 
 Then, from Git Bash in the repo: `scripts/gpt_image.sh out/meter.png "a vintage brass electricity meter, three-quarter view" --transparent`.
 About 1 to 2 minutes per image. If it says a model "is not supported", your Codex config names an old model: the script passes a
-current one (`GPT_IMAGE_AGENT_MODEL`, default `gpt-6-luna`). Rules for what may be generated: `CLAUDE.md` 4b.
+current one (`GPT_IMAGE_AGENT_MODEL`, default `gpt-6.2-sol`). Rules for what may be generated: `CLAUDE.md` 4b.
 
 ## 5. Render a Kino project
 

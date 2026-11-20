@@ -19,6 +19,11 @@ local-config*.json
 .env.*
 node_modules/
 research/
+templates/motion/.test/
+templates/motion/demo/raw/
+!templates/motion/demo/*.png
+!templates/motion/demo/*.jpg
+!docs/img/*.jpg
 .venv/
 .runtime/
 __pycache__/

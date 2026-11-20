@@ -1,0 +1,53 @@
+# Motion templates
+
+![The three templates](../../docs/img/motion_templates.jpg)
+
+Fill-in motion pieces in the house look. Each is one HTML page (1080x1920, 24 fps): **edit the `CFG` block at the top, nothing else**,
+render it to mp4, and drop the clip on the Kino timeline under the caption that speaks it. The templates carry **no text**:
+captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid-frame.
+
+| Template | Use it when the voice... | You supply |
+|---|---|---|
+| `cutout-on-stage.html` | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
+| `framed-print.html` | names a place, an era, a moment | one photo (optionally a second that slides in underneath) |
+| `document-highlight.html` | says a number or a claim | the **real** document as an image, and where the figure is on it |
+
+They come from the owner's references (`docs/references/owner_refs_2026-11-20.md`): prints, white-outline cut-outs and marked
+documents, in our colours (Azure highlighter, not yellow).
+
+## Use one
+
+```powershell
+$env:CHROME_PATH = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+node skills\motionmaxxing\scripts\render.mjs templates\motion\cutout-on-stage.html out\intro.mp4 --fps 24
+node skills\motionmaxxing\scripts\render.mjs templates\motion\cutout-on-stage.html --still 0.3,1.0,2.9 out\stills   # check first
+```
+
+1. Copy the template next to your film's assets (keep the relative paths to `kit.css`, `kit.js` and the runtime, or copy those too).
+2. Set `frames` to the length of the caption window, and each `at` / `cue` to the **frame the word is heard** (word times come from
+   the locked voice).
+3. Open the page with `?guide=1` to see the caption band (blue) and the no-text zones (red). Keep the hero clear of the band, or
+   make sure a white caption reads over it (`shade`, `falloff`).
+4. Render stills, look at them, then render the clip. Import it into Kino and place it at the cue.
+
+## Rules baked in (do not undo them)
+
+- Fast start, long settle, no bounce; things arrive from a direction that makes sense; shadows fall down-right.
+- One thing drifts while the frame holds (the ground, or the picture inside the print, or the push on the document).
+- Photos print in black and white unless it is a present-day shot (`colour: true`).
+- The marked figure on a document must be readable on a phone: raise `docW` until the text is at least 4 % of the frame height.
+- A bare dark stage reads as empty: give `cutout-on-stage` a still of the real place as its ground.
+- On a light paper ground, use the caption kit's `dark` style or the template's shade so the caption reads.
+
+## Images
+
+- **Real people, documents, logos and products: real files only.** Cut people out with rembg.
+- Characters, scenes and props may be generated (`scripts/gpt_image.sh`, prompts written with `skills/image-prompt-builder`):
+  see `CLAUDE.md` 4b. One look per film.
+- The files in `demo/` are placeholders: the shopkeeper and the store are **AI-generated** (GPT image via ChatGPT, prompts in the
+  commit that added them), and the ledger is generated sample data that says so. Replace all three in a real film.
+
+## Add a template
+
+Build it on `kit.css` and `kit.js`, keep every value in a `CFG` block, author motion only through `M.*` / `Kit.*` (no timers, no
+randomness), render stills at the entrance, the settle and the last frame, and add a row to the table above.

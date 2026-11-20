@@ -8,7 +8,7 @@ set -euo pipefail
 OUT="$(realpath -m "$1")"; PROMPT="$2"; shift 2
 LOOK="archival editorial print look, soft studio light, muted cool tones, fine film grain"
 BG="a plain, even studio background"; ASPECT="1:1"
-MODEL="${GPT_IMAGE_AGENT_MODEL:-gpt-6-luna}"   # the model that runs the request; list yours in ~/.codex/models_cache.json
+MODEL="${GPT_IMAGE_AGENT_MODEL:-gpt-6.2-sol}"   # the model that runs the request; list yours in ~/.codex/models_cache.json
 while [ $# -gt 0 ]; do case "$1" in
   --transparent) BG="fully transparent (real alpha channel), subject cleanly isolated";;
   --aspect) ASPECT="$2"; shift;;

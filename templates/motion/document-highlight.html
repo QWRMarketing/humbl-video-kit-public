@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Template: document with highlighter</title>
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="./kit.css">
+</head><body>
+<div id="main"></div>
+<script src="../../skills/motionmaxxing/runtime/vendor/gsap.min.js"></script>
+<script src="../../skills/motionmaxxing/runtime/motion.js"></script>
+<script src="./kit.js"></script>
+<script>
+/* DOCUMENT WITH HIGHLIGHTER. A real document (filing, ledger, headline, letter) lying on a desk, seen from above. The camera
+   pushes toward one figure; an Azure highlighter sweeps over it on the spoken word, then a hand-drawn ring closes around it.
+   Use it for every number and claim: the real receipt beats a card that restates it. The document must be the REAL one
+   (the demo ledger is generated and says so). Edit CFG only. */
+const CFG = {
+  frames: 84,
+  doc: './demo/ledger.jpg',
+  docW: 1500,                       // displayed width in px: big enough that the marked figure is readable on a phone (text >= 4 % of frame height after the push)
+  rot: -3,                          // how it lies on the desk
+  focus: { x: .715, y: .417, w: .133, h: .026 },   // the figure to mark, as fractions of the document (centre x, centre y, width, height)
+  focusAt: { x: 540, y: 700 },      // where that figure sits on screen (keep it above the caption band, which is 845-1037 px)
+  push: 1.20,                       // how far the camera pushes in over the shot
+  cue: { highlight: 22, ring: 36 }, // frames: the highlighter lands on the spoken figure; the ring follows
+  ring: true,
+  falloff: .72,                     // 0 to 1: how dark the frame gets below the marked figure (keeps white captions readable)
+};
+
+const F = CFG.focus;
+document.getElementById('main').innerHTML =
+  `<div class="g-desk" id="ground"></div>` +
+  `<div class="L" id="doc" style="width:${CFG.docW}px;box-shadow:14px 22px 44px rgba(0,0,0,.55),2px 3px 6px rgba(0,0,0,.35)">` +
+    `<img id="docimg" src="${CFG.doc}" style="display:block;width:100%">` +
+    `<div class="hl" id="hl" style="left:${(F.x - F.w / 2) * 100}%;top:${(F.y - F.h / 2) * 100}%;width:${F.w * 100}%;height:${F.h * 100}%"></div>` +
+    (CFG.ring ? `<svg class="ring" id="ring" viewBox="0 0 200 80" preserveAspectRatio="none" style="left:${(F.x - F.w * .78) * 100}%;top:${(F.y - F.h * 1.7) * 100}%;width:${F.w * 156}%;height:${F.h * 340}%">` +
+      `<path id="ringp" vector-effect="non-scaling-stroke" d="M 22 44 C 18 14, 80 4, 128 8 C 176 12, 196 30, 186 48 C 174 70, 96 76, 52 68 C 20 62, 10 48, 30 32"/></svg>` : '') +
+  `</div><div class="falloff" style="background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) ${(CFG.focusAt.y + 40) / 19.2}%,rgba(0,0,0,${CFG.falloff}) ${(CFG.focusAt.y + 420) / 19.2}%,rgba(0,0,0,${Math.min(1, CFG.falloff + .16)}) 100%)"></div>` +
+  `<div class="vig"></div>` + Kit.grain() + Kit.guide();
+
+/* place the document so the focus point sits at focusAt, and scale/rotate about that point */
+const img = document.getElementById('docimg');
+const place = () => {
+  const h = CFG.docW * img.naturalHeight / img.naturalWidth, fx = F.x * CFG.docW, fy = F.y * h;
+  const doc = document.getElementById('doc');
+  doc.style.left = (CFG.focusAt.x - fx) + 'px'; doc.style.top = (CFG.focusAt.y - fy) + 'px';
+  doc.style.transformOrigin = `${fx}px ${fy}px`;
+};
+const M = Kit.film(CFG.frames);
+gsap.set('#doc', { rotation: CFG.rot });
+M.kf('#doc', 'scale', [[0, 1.0], [CFG.frames, CFG.push, 'cruise']]);          // the push toward the figure is the one drift
+Kit.highlight(M, '#hl', CFG.cue.highlight, 7);
+if (CFG.ring) Kit.draw(M, '#ringp', CFG.cue.ring, 12);
+window.__ready = Promise.all([Motion.loaded(), img.decode ? img.decode().catch(() => {}) : null]).then(place);
+place();
+</script></body></html>

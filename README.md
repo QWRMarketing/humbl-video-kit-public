@@ -20,6 +20,8 @@ Footage, renders and licensed audio are **not** in the repo (see "What you bring
 | `skills/stock-picker`, `docu-reel`, `humbl-voice-videos`, `anticipation-script-humbl-voice` | our stock rules, the Metromedia/Edo engine skill, the humbl.voice video and script skills |
 | `skills/design-taste-frontend`, `video-director`, `skills-optional/design-taste` | the taste layer: anti-slop design rules, the style-frames-first workflow, 24 optional style skills |
 | `docs/REPOS.md`, `docs/research/`, `scripts/get_research_repos.ps1` | every outside repo we learned from, our digests of them, and a one-command downloader |
+| `templates/motion/` | fill-in motion pieces (cut-out on a stage, framed print, document with highlighter): edit `CFG`, render, drop in Kino |
+| `scripts/gpt_image.sh`, `skills/image-prompt-builder` | generate images through your own ChatGPT account, with prompts built from the 13-axis formula |
 | `docs/references/` | notes on reference videos the owner picked: what each does, devices to borrow, where they conflict with our rules |
 | `skills/rea-video` | break a reference video down shot by shot (how it was made, captions, cut rhythm, audio) before we copy a look |
 | `skills/music-production`, `earshot`, `real-sound` | write music as notes, listen to and critique audio, build soundtracks from real recordings |
