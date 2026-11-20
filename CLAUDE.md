@@ -8,17 +8,21 @@ workflow, the look, and what we learned from each rejected and approved version.
 2. **Captions never move sideways.** Lay the whole phrase out from its first frame and fade each word in place (`Cap` in
    `kino/film4/founded.tsx`). Never render only the words spoken so far.
 3. **One accent: HUMBL Azure `#2E86FF`.** No red-dominant frames. Official logos stay unrestyled.
-4. **Footage is the thing the voice names**, never a stand-in. No news-broadcast frames, channel logos, burned-in text or AI imagery.
+4. **Footage is the thing the voice names**, never a stand-in. No news-broadcast frames, channel logos or burned-in text.
    **Famous film scenes are allowed as context** (owner, 20 Nov 2026): only scenes the viewer recognises as that film, about 2 s or
    less each, never passed off as real footage of the event being described, and logged in the credits. 9:16 means vertical-native footage first; a landscape clip gets a tracked full-height pan, never a centre crop.
+4b. **AI images are allowed for motion pieces** (owner, 20 Nov 2026): characters, scenes, objects, illustrations, backgrounds.
+   **Never** an AI image of a real, named person or a real event, place, document, product or logo shown as real. Always through the
+   house treatment, never raw; one look per film; logged in the credits (GUARDRAILS section 6).
 5. **Motion looks hand-made.** About 10 to 15 s of motion per 65 s, always on real footage plates (blurred, darkened), never on a flat
    page or black. Read `skills/motionmaxxing/house/humbl/GUARDRAILS.md` first.
 6. **Stock gate.** Entity sheet, 2 to 3 candidates per span, an independent judge scores them, the owner approves a board, and only then
    do you build motion around any pick (`skills/stock-picker/SKILL.md`).
 7. **Split of work.** Claude Code: script and facts, voice and mix, captions, card motion, final render. Kino's agent: the cut, motion on
    footage, sourcing. Humans: taste, through timeline comments in Kino (resolve each with a reply).
-8. **Cost.** Never call Kino `fal` or `reapi`, or any `generate_*` tool (Artlist, fal, seedance), unless the account owner says yes in
-   chat for that task. Kino agent credits are per-film approval.
+8. **Cost.** Artlist **image** generation (GPT Image) for motion-piece assets is approved: check the credit cost before each batch
+   and say it. Never call Kino `fal` or `reapi`, and never generate video, voice or music (Artlist, fal, seedance), unless the account
+   owner says yes in chat for that task. Kino agent credits are per-film approval.
 9. **Audio.** Lock the voice before picture. Music sits 10 to 19 dB under the voice. Master every mix: two-pass loudnorm to
    **-14 LUFS / -1.5 dBTP**. Use only music and SFX you hold a licence for on the channel you post to.
 10. **Look at your output.** Step through stills at the caption band and read a contact sheet before saying a piece is done;

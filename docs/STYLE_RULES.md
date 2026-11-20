@@ -48,7 +48,10 @@ account owner reject or approve it. When a rule and your taste disagree, follow 
 - Banned as mood: skylines for a country, smiling teams, AI brains and glows, binary rain, handshakes, lightbulbs, globes, arrows.
 - Sources: official channels (Anthropic, Amazon/AWS, Google, Microsoft, Nvidia, Nasdaq), creator uploads (YouTube creator clips are
   fine), NASA and government media (public domain; no logos), licensed stock. **Never** news-broadcast frames or chyrons, burned-in
-  subtitles, watermarks, AI imagery, a stock actor passed off as a real person.
+  subtitles, watermarks, a stock actor passed off as a real person, or an AI image passed off as a real person, event or document.
+- **AI images (allowed from 20 Nov 2026, owner's decision):** generated characters, scenes, objects and backgrounds are fine as
+  material for motion pieces, made with GPT Image through the Artlist MCP and always put through the house treatment. Rules and
+  limits: `skills/motionmaxxing/house/humbl/GUARDRAILS.md` section 6.
 - **Famous film scenes (allowed from 20 Nov 2026, owner's decision):** a recognisable scene can carry context or a metaphor the way
   the Rocky reference reel does. Rules: the audience must read it as *the film* (a famous scene, not an obscure clip standing in for
   a real event, which is why the Blackhat clip was pulled from Film 4); about 2 s per clip; graded like everything else; film and
@@ -87,7 +90,8 @@ account owner reject or approve it. When a rule and your taste disagree, follow 
 
 ## 7. Cost and tool rules
 
-- Kino `fal` / `reapi` and any `generate_*` call are off limits unless the account owner says yes for that task.
+- Artlist image generation for motion-piece assets is approved (say the credit cost before each batch). Kino `fal` / `reapi`, and
+  generated video, voice or music, stay off limits unless the account owner says yes for that task.
 - Never drive artlist.io in a browser (its terms forbid automation); use the Artlist MCP.
 - Do not push into or modify third-party repos; vendored copies in `skills/` keep their licences.
 

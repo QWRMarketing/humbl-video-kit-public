@@ -64,3 +64,20 @@ The questions:
 
 ## 5. Approved reference
 `docu-reel/noir/film4/blocks/b24/index.html` is the owner-approved motion: the first 25 s of film 4, called "great" on 19 Nov 2026. Match its motion language. Do not rework it.
+
+## 6. AI-generated images (owner decision, 20 Nov 2026)
+The owner opened AI images up so motion pieces can use characters, scenes and objects we could not photograph. This replaces the
+"real material only" ban in rule 7 **for generated characters, scenes, objects, illustrations, backgrounds and textures**.
+
+- **Allowed:** generate with GPT Image through the Artlist MCP, then cut out, treat and animate like any other material.
+- **Never:** an AI image of a real, named person, or of a real event, place, document, product or logo shown as if it were real.
+  Real people stay real photos and footage (cut-outs, halftone). Logos stay official files. Numbers stay real receipts.
+- **One look per film.** Write a one-line style for the film's characters and reuse one reference image, so every generated
+  character looks drawn by the same hand.
+- **Never raw.** Every generated image goes through the house treatment (print or halftone, grain, the film's grade, one Azure
+  accent) and sits on a footage plate or paper ground. No text inside a generated image: the captions carry the words.
+- **Check before use:** hands, faces, repeated patterns, melted details, stray lettering. Regenerate or retouch.
+- **Cost:** check the credit cost before each batch and say it; small batches (2 to 4 candidates per need).
+- **Log it:** each generated asset, its prompt and model go in the film's credits file. Use Instagram's AI label when a reel
+  contains realistic AI imagery.
+- The human-made check in section 3 still applies to the finished motion piece.
