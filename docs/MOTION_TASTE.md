@@ -98,6 +98,13 @@ Licences and links: `docs/REPOS.md` in the team repo.
 
 ## 7. Owner verdicts (newest first)
 
+- **20 Nov 2026, APPROVED STYLE "cut-out on a plate"** (the first two seconds of the Steve Jobs test, `tests/jobs-hex-build.py`
+  shot s1): "I liked the first two seconds, that's more than enough for one of the styles". What it is: a **real photo of the
+  person, cut out, printed black and white, no outline**, rising onto its mark (12 frames, soft landing) in front of a **blurred,
+  darkened, black-and-white still of a real place** that drifts slowly; a soft contact shadow; the house caption fixed mid-frame
+  over the body. Template: `cutout-on-stage.html` with `outline: false` and a place still as `ground`. Use it to introduce a
+  person. The other four shots of that test (print on paper, fifty-grid, two prints, board plus figure) were **not** singled out:
+  treat them as untested, show stills before using them.
 - **20 Nov 2026, Steve Jobs style test (hex_creatives look):** two hard rules from the owner.
   1. **Never put a text-heavy image on screen** (an advert page, an article, a filing, a screenshot full of words): "these will never
      work". Turn the fact into a motion graphic: the object as a picture plus the spoken figure landing, or crop a real document to

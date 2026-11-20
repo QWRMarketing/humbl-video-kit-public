@@ -8,7 +8,7 @@ captions come from the caption kit (`kino/film4/founded.tsx`) and stay fixed mid
 
 | Template | Use it when the voice... | You supply |
 |---|---|---|
-| `cutout-on-stage.html` | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
+| `cutout-on-stage.html` (**owner-approved style**, 20 Nov 2026) | introduces a person or a thing | a transparent PNG cut-out (and a still of the place for the ground) |
 | `framed-print.html` | names a place, an era, an object; or says a number about a thing | one photo; optionally a second print, or a `figure` that lands under it |
 | `many-grid.html` | says a quantity ("fifty computers") | one clear picture of a single unit; it repeats that many times, slowly then in a rush |
 | `document-highlight.html` | says a number or claim that lives on a short, mostly visual document | the **real** document cropped to the one line (never a page of text), and where the figure is on it |
