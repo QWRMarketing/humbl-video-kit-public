@@ -1,0 +1,42 @@
+Script v2 (PROPOSED, needs the owner's OK). Owner's v1 with only the fact fixes from FACTCHECK.md, in the owner's voice.
+Every figure is sourced in FACTCHECK.md ("Every number" table). Lines marked * changed.
+
+0:00* Last year this company took in four point six billion dollars. It has signed up for nine hundred billion dollars of computing.
+0:05* That company is Anthropic. It just priced its IPO at over a trillion dollars.
+0:10* Why it locked in that power so early is the whole story.
+0:15  Meet Dario Amodei.
+0:17* He co-wrote the paper showing AI keeps getting better with scale.
+0:21  Then he walked out of OpenAI.
+0:23* He didn't pick one cloud. He signed with all three.
+0:27* A hundred and ten billion with Amazon. A hundred and twenty one billion with Google. Forty seven billion with Microsoft.
+0:32* Up to ten gigawatts from just two of those deals. Locked in into the 2030s. By a five year old company.
+0:37  Then the reason arrived.
+0:39* Revenue: forty one million dollars in all of 2023. Seventeen billion last quarter.
+0:43* By one investor's count, fifty five cents of every dollar businesses spend on AI models goes to Anthropic.
+0:47  The money is metered.
+0:49* An agent writing code runs for hours and bills every token.
+0:53* Serving that needs chips. He had already booked them.
+0:56* Earlier this month the Nasdaq fell five and a half percent in a day.
+0:59* The press called this listing a test for AI.
+1:02* Orders came in six times over.
+1:04  Here is the part they leave out.
+1:06* Nvidia, Google, Microsoft and four more partners agreed to buy twenty six billion dollars of the stock.
+1:11* The people selling him the computers are buying a piece of him.
+
+Why each change (v1 -> v2):
+0:00  "earning 4B ... 895B": it is revenue, not earnings (it made a loss); $900.9B is the current filed total; $4.6B is 2025.
+0:05  "this morning it listed": the first trade had not happened when checked. "Just priced" is true today and does not expire.
+0:10  "bought ... before it had the customers": these are commitments and leases, and it did have customers. "Locked in ... so early" is true.
+0:17  "wrote the paper that proved": he is the last of ten authors of Kaplan et al. 2020, and the result is empirical.
+0:23  "every other lab picked one cloud": false, OpenAI has Microsoft, AWS, Oracle and Google deals. "He signed with all three" is true.
+0:27  Google 111B and Microsoft 31B were old figures from a draft. The 10 Nov filing says about $121.3B and at least $47.2B.
+0:32  No filed 14 GW figure; two deals give up to 5 GW each. The deals run to 2033-2036. Founded January 2021, so five, not three.
+0:39  $33B is nine months only; Q3 alone was $17.0B.
+0:43  55 % is a survey estimate by Menlo Ventures, which is an Anthropic investor. The screen names the source.
+0:49  Billing is per token, not per word.
+0:53  Leased and contracted, much not yet delivered: "booked", not "bought".
+0:56  "Two weeks ago" expires on 20 Nov. The fall was one day, Thu 5 Nov.
+0:59  The framing came from outlets and headlines, not a named analyst.
+1:02  The shares sold once; orders were about six times the offering.
+1:06  Amazon is NOT one of the buyers. Seven partners agreed to buy: AMD, Broadcom, Google, Micron, Microsoft, Nvidia, TSMC.
+1:11  $26B is about 2.4 % of the company, with no vote, so "bought the company" is overstated.

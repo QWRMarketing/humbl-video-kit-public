@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Block 1 v2</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+/* FILM 4 · BLOCK 1 v2 (0.00-6.10 s). AGI-reel design language x @founded colour footage, HUMBL colours.
+   White page (cool, never cream) + grey-block word reveals + one giant Azure word with trail ghosts + framed tiles,
+   cut against full-bleed colour-graded footage of the real people. Every element animated per frame. */
+@font-face { font-family: H; src: url("./texgyreheros-bold.otf"); font-weight: 700; }
+@font-face { font-family: S; src: url("./InstrumentSerif-Italic.ttf"); font-style: italic; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#main { position: absolute; inset: 0; overflow: hidden; }
+.page { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F6F7F9 60%, #E9ECF1 100%); }
+.bw { position: absolute; transform: translate(-50%, -50%); padding: .04em .16em; white-space: nowrap; }
+.bw .bk { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(182,188,198), rgba(232,235,240,.2)); transform-origin: 0 50%; }
+.bw .tx { position: relative; display: inline-block; font-family: H; font-weight: 700; letter-spacing: -.035em; color: #0B0D12; }
+.bw.s .tx { font-family: S; font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+.trail { position: absolute; left: 0; right: 0; text-align: center; font-family: H; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; color: #2E86FF; }
+.trail.g1 { color: rgba(46,134,255,.38); } .trail.g2 { color: rgba(46,134,255,.18); } .trail.g3 { color: rgba(46,134,255,.08); }
+.tile { position: absolute; background: #fff; padding: 12px; box-shadow: 0 30px 60px rgba(10,20,40,.28), 0 4px 10px rgba(10,20,40,.15); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.full { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fw { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; color: #fff; text-shadow: 0 3px 26px rgba(0,0,0,.55); }
+.rc { position: absolute; left: 90px; right: 90px; top: 430px; background: #fff; padding: 56px 54px 46px; box-shadow: 0 30px 60px rgba(10,20,40,.22); font-family: "Courier New", monospace; font-size: 46px; line-height: 1.32; color: #22262E; }
+.rc .src { margin-top: 30px; font-family: S; font-style: italic; font-size: 34px; color: #6B7280; }
+.tag { position: absolute; left: 50%; transform: translateX(-50%); top: 1640px; padding: 12px 24px; border-radius: 999px; background: rgba(255,255,255,.92); color: #0B0D12; font-family: H; font-size: 30px; white-space: nowrap; }
+.tag i { font-family: S; font-weight: 400; color: #4B5563; font-size: 34px; }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+</style></head>
+<body><div id="main">
+  <!-- SH1 0-22 · white page · the Anthropic table as a tile · "A company that took in" -->
+  <div id="sh1"><div class="page"></div>
+    <div class="tile" id="t1" style="--pad:12px;left:60px;top:300px;width:960px;height:564px"><img id="tabimg" src="./s2/tab_001.jpg"></div>
+    <div class="bw" id="w_a" style="left:330px;top:1010px"><div class="bk"></div><span class="tx" style="font-size:70px">A</span></div>
+    <div class="bw" id="w_company" style="left:560px;top:1010px"><div class="bk"></div><span class="tx" style="font-size:70px">company</span></div>
+    <div class="bw s" id="w_that" style="left:330px;top:1120px"><div class="bk"></div><span class="tx" style="font-size:80px">that</span></div>
+    <div class="bw" id="w_took" style="left:560px;top:1120px"><div class="bk"></div><span class="tx" style="font-size:70px">took</span></div>
+    <div class="bw s" id="w_in" style="left:760px;top:1120px"><div class="bk"></div><span class="tx" style="font-size:80px">in</span></div>
+  </div>
+  <!-- SH2 22-48 · white · giant Azure "$4.6B" with ghosts -->
+  <div id="sh2"><div class="page"></div>
+    <div class="trail g3" id="n1g3" style="top:640px;font-size:330px">$4.6B</div>
+    <div class="trail g2" id="n1g2" style="top:640px;font-size:330px">$4.6B</div>
+    <div class="trail g1" id="n1g1" style="top:640px;font-size:330px">$4.6B</div>
+    <div class="trail" id="n1" style="top:640px;font-size:330px">$4.6B</div>
+    <div class="bw s" id="w_rev" style="left:540px;top:1100px"><div class="bk"></div><span class="tx" style="font-size:70px">2025 revenue</span></div>
+  </div>
+  <!-- SH3 48-74 · full-bleed Dario, colour graded · "last year" -->
+  <div id="sh3" class="full"><img id="darimg" src="./s4/dar_001.jpg">
+    <div class="fw" id="ly" style="top:880px"><span style="font-family:S;font-style:italic;font-size:120px">last year</span></div></div>
+  <!-- SH4 74-99 · white · the filing receipt, Azure box draws on "$900" -->
+  <div id="sh4"><div class="page"></div>
+    <div class="rc" id="rc">“…aggregate committed spend of approximately <span id="key" style="position:relative;white-space:nowrap">$900.9 billion<svg style="position:absolute;left:-18px;top:-14px;width:calc(100% + 36px);height:calc(100% + 28px);overflow:visible" viewBox="0 0 100 100" preserveAspectRatio="none"><rect id="box" x="1" y="2" width="98" height="96" rx="3" fill="none" stroke="#2E86FF" stroke-width="3" vector-effect="non-scaling-stroke" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></span>, substantially all of which is related to compute and infrastructure.”
+      <div class="src">Anthropic, PBC · Form S-1/A · Nov 2026</div></div>
+    <div class="bw s" id="w_has" style="left:300px;top:1300px"><div class="bk"></div><span class="tx" style="font-size:76px">has</span></div>
+    <div class="bw" id="w_signed" style="left:560px;top:1300px"><div class="bk"></div><span class="tx" style="font-size:66px">signed up</span></div>
+    <div class="bw s" id="w_for" style="left:820px;top:1300px"><div class="bk"></div><span class="tx" style="font-size:76px">for</span></div>
+  </div>
+  <!-- SH5 99-122 · white · four real tiles + giant "$900B" -->
+  <div id="sh5"><div class="page"></div>
+    <div class="tile" id="g1" style="left:70px;top:230px;width:450px;height:450px"><img src="./h100_a.png" style="object-position:70% 50%"></div>
+    <div class="tile" id="g2" style="left:560px;top:230px;width:450px;height:450px"><img src="./tpu_cut.png" style="object-fit:contain;background:#fff"></div>
+    <div class="tile" id="g3" style="left:70px;top:720px;width:450px;height:450px"><img src="./google_dc_councilbluffs.jpg" style="object-position:55% 50%"></div>
+    <div class="tile" id="g4" style="left:560px;top:720px;width:450px;height:450px"><img src="./rainier.png" style="object-position:40% 50%"></div>
+    <div class="trail g3" id="n2g3" style="top:560px;font-size:360px">$900B</div>
+    <div class="trail g2" id="n2g2" style="top:560px;font-size:360px">$900B</div>
+    <div class="trail g1" id="n2g1" style="top:560px;font-size:360px">$900B</div>
+    <div class="trail" id="n2" style="top:560px;font-size:360px;text-shadow:0 10px 40px rgba(46,134,255,.35)">$900B</div>
+  </div>
+  <!-- SH6 122-146 · full-bleed Rainier, colour · "of computing." -->
+  <div id="sh6" class="full"><img id="rain" src="./rainier.png" style="object-position:38% 50%;filter:brightness(.88) contrast(1.1) saturate(.65)">
+    <div class="fw" style="top:870px;text-shadow:0 0 40px rgba(0,0,0,.85),0 3px 18px rgba(0,0,0,.9)"><span id="w_of" style="font-family:S;font-style:italic;font-size:110px;display:inline-block">of</span>&nbsp;<span id="w_comp" style="font-family:H;font-weight:700;font-size:110px;letter-spacing:-.04em;display:inline-block">computing.</span></div>
+    <div class="tag" id="tag">Project Rainier <i>· Amazon's campus for Anthropic</i></div></div>
+  <div class="grain"></div>
+</div>
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+const M = Motion.film({ fps: 24, duration: 146 / 24, width: 1080, height: 1920, clock: 'smooth' });
+const SH = [0, 22, 48, 74, 99, 122, 146];
+for (let i = 1; i <= 6; i++) M.show('#sh' + i, SH[i - 1], SH[i]);
+
+/* grey-block word reveal (AGI): block wipes in first, the word rises in after, the block settles lighter */
+const bw = (id, at) => {
+  M.kf(id + ' .bk', 'scaleX', [[0, 0], [at - 4, 0], [at + 1, 1, 'softLand']]);
+  M.kf(id + ' .bk', 'opacity', [[0, .95], [at + 4, .95], [at + 14, .32]]);
+  M.kf(id + ' .tx', 'opacity', [[0, 0], [at - 1, 0], [at + 5, 1, 'softLand']]);
+  M.kf(id + ' .tx', 'y', [[0, 12], [at - 1, 12], [at + 6, 0, 'softLand']]);
+};
+/* giant Azure word that slides in with three lagging ghosts, then creeps */
+const trail = (id, at, dir, end) => {
+  [['', 0], ['g1', 1], ['g2', 2], ['g3', 3]].forEach(([g, lag]) => {
+    const el = id + g, dx = 900 * dir;
+    M.kf(el, 'x', [[0, dx], [at - 2 + lag, dx], [at + 7 + lag * 2, lag * -26 * dir, 'snapSettle'], [end, -60 * dir - lag * 40 * dir, 'cruise']]);
+  });
+};
+/* frame-swapped footage: image sequence driven per frame (deterministic) */
+const seq = (imgId, dir, prefix, n, from) => {
+  const el = document.getElementById(imgId);
+  for (let k = 0; k < n; k++) { const im = document.createElement('img'); im.src = `${dir}/${prefix}_${String(k + 1).padStart(3, '0')}.jpg`; im.id = `${imgId}_${k}`; im.style.cssText = el.style.cssText + ';position:absolute;left:var(--pad,0px);top:var(--pad,0px);width:calc(100% - 2*var(--pad,0px));height:calc(100% - 2*var(--pad,0px));object-fit:cover'; im.className = el.className; el.parentNode.insertBefore(im, el); M.show('#' + im.id, from + k, from + k + 1); }
+  el.remove();
+};
+
+/* SH1 */
+seq('tabimg', './s2', 'tab', 22, 0);
+M.kf('#t1', 'y', [[0, 40], [22, -10, 'glide']]); M.kf('#t1', 'rotation', [[0, -1.6], [22, -.6, 'cruise']]);
+bw('#w_a', 0); bw('#w_company', 4); bw('#w_that', 8); bw('#w_took', 14); bw('#w_in', 18);
+/* SH2 */
+trail('#n1', 24, 1, 48); bw('#w_rev', 38);
+/* SH3 */
+seq('darimg', './s4', 'dar', 26, 48);
+M.enter('#ly', { at: 49, frames: 7, ease: 'softLand', from: { y: 18, opacity: 0 } });
+/* SH4 */
+M.kf('#rc', 'y', [[74, 36], [99, -6, 'glide']]);
+bw('#w_has', 74); bw('#w_signed', 86); bw('#w_for', 95);
+M.kf('#box', 'strokeDashoffset', [[74, 100], [92, 100], [99, 0, 'softLand']]);
+/* SH5 */
+[['#g1', 99, -1], ['#g2', 100, 1], ['#g3', 101, -1], ['#g4', 102, 1]].forEach(([id, at, s]) => { M.enter(id, { at, frames: 8, ease: 'softLand', from: { y: 60, rotation: 3 * s, opacity: 0 } }); M.kf(id, 'rotation', [[at + 8, 0], [122, 1.2 * s, 'cruise']]); });
+trail('#n2', 100, -1, 122);
+/* SH6 */
+M.kf('#rain', 'scale', [[122, 1.14], [146, 1.24, 'cruise']]);
+M.enter('#w_of', { at: 125, frames: 6, ease: 'softLand', from: { y: 16, opacity: 0 } });
+M.enter('#w_comp', { at: 136, frames: 7, ease: 'softLand', from: { y: 16, opacity: 0 } });
+M.enter('#tag', { at: 126, frames: 8, ease: 'softLand', from: { y: 20, opacity: 0 } });
+window.__ready = Motion.loaded();
+</script></body></html>

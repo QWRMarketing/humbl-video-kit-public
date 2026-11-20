@@ -1,0 +1,6 @@
+{"fps": 24, "events": [
+ {"f": 90, "kind": "hit", "id": "900B slam"},
+ {"f": 692, "kind": "hit", "id": "arrived"},
+ {"f": 789, "kind": "accent", "id": "metered"},
+ {"f": 1547, "kind": "stop", "id": "here is the part"},
+ {"f": 1788, "kind": "hit", "id": "burning it"}]}

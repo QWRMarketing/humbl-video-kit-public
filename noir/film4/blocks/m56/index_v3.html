@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Film 4 · M5 + M6</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+/* M5 (revenue, 88 f) + M6 (the seven buyers, 100 f) in the approved b24 card language. House guardrails: uneven staggers,
+   soft-landing eases, real logos unrestyled, one Azure hero, no text at the top or bottom. */
+@font-face { font-family: H; src: url("./texgyreheros-bold.otf"); font-weight: 700; }
+@font-face { font-family: S; src: url("./InstrumentSerif-Italic.ttf"); font-style: italic; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F3F4F6; }
+#main { position: absolute; inset: 0; overflow: hidden; }
+.sc { position: absolute; inset: 0; overflow: hidden; }
+.paper { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #FBFCFD 0%, #F3F4F6 55%, #E6E9EE 100%); }
+.L { position: absolute; }
+.c { left: 0; right: 0; text-align: center; }
+.sans { font-family: H; font-weight: 700; letter-spacing: -.035em; color: #0B0D12; }
+.serif { font-family: S; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: #0B0D12; }
+.az { color: #2E86FF; }
+.bw { position: relative; display: inline-block; padding: .02em .14em; margin: 0 .04em; }
+.bw .bk { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(182,188,198,.95), rgba(232,235,240,.25)); transform-origin: 0 50%; }
+.bw .tx { position: relative; display: inline-block; }
+.card { background: #fff; border-radius: 18px; box-shadow: 0 1px 1px rgba(10,20,40,.04), 0 2px 4px rgba(10,20,40,.04), 0 6px 12px rgba(10,20,40,.05), 0 16px 32px rgba(10,20,40,.06), 0 32px 64px rgba(10,20,40,.06), 0 0 0 1px rgba(10,20,40,.06); }
+.chip { background: #fff; box-shadow: 0 1px 2px rgba(10,20,40,.05), 0 8px 18px rgba(10,20,40,.08), 0 24px 48px rgba(10,20,40,.07), 0 0 0 1px rgba(10,20,40,.06); display: flex; align-items: center; justify-content: center; }
+.chip img { max-width: 78%; max-height: 52%; }
+.trail { font-family: S; font-style: italic; font-weight: 400; color: #2E86FF; white-space: nowrap; }
+.g1 { color: rgba(46,134,255,.32); } .g2 { color: rgba(46,134,255,.14); }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.plate { position: absolute; inset: -70px; background-size: cover; background-position: center; filter: blur(10px) brightness(.34) saturate(.85) contrast(1.1); }
+.pshade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255,210,170,.10) 0%, rgba(0,0,0,0) 60%), radial-gradient(ellipse 85% 75% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,.7) 100%); }
+</style></head>
+<body><div id="main">
+
+<!-- M5 · 0-88 · "Revenue went from $41 million in 2023 to $17 billion" -->
+<div class="sc" id="m5"><div class="plate" id="pl0" style="background-image:url(./plates/team.jpg)"></div><div class="pshade"></div>
+  <div class="L card" id="a_card" style="left:80px;right:80px;top:250px;padding:44px 50px">
+    <div style="display:flex;align-items:baseline;gap:24px"><span class="sans" style="font-size:40px;width:190px">2023</span><span class="serif" id="a_n1" style="font-size:110px;line-height:1">$41M</span></div>
+    <div style="height:30px;margin:14px 0 34px;background:#E9ECF1;border-radius:4px;position:relative"><div id="a_bar1" style="position:absolute;left:0;top:0;bottom:0;width:3px;background:#0B0D12;border-radius:2px"></div></div>
+    <div id="a_row2" style="display:flex;align-items:baseline;gap:24px"><span class="sans" style="font-size:40px;width:190px">Q3 2026</span><span class="serif az" id="a_n2" style="font-size:110px;line-height:1">$17.0B</span></div>
+    <div style="height:30px;margin-top:14px;background:#E9ECF1;border-radius:4px;position:relative;overflow:hidden"><div id="a_bar2" style="position:absolute;left:0;top:0;bottom:0;width:100%;background:#2E86FF;border-radius:4px;transform-origin:0 50%"></div></div>
+  </div>
+</div>
+
+<!-- M6 · 88-188 · "Nvidia, Google, Microsoft and four more agreed to buy $26 billion" -->
+<div class="sc" id="m6"><div class="plate" id="pl1" style="background-image:url(./plates/aisle.jpg)"></div><div class="pshade"></div>
+  <div class="L chip" id="b_nv" style="left:70px;top:300px;width:300px;height:170px"><img src="./nvidia.svg"></div>
+  <div class="L chip" id="b_go" style="left:390px;top:310px;width:300px;height:170px"><img src="./google.svg"></div>
+  <div class="L chip" id="b_ms" style="left:710px;top:296px;width:300px;height:170px"><img src="./microsoft.svg"></div>
+  <div class="L chip" id="b_amd" style="left:96px;top:496px;width:210px;height:130px"><img src="./amd.svg"></div>
+  <div class="L chip" id="b_bc" style="left:326px;top:504px;width:210px;height:130px"><img src="./broadcom.svg"></div>
+  <div class="L chip" id="b_mi" style="left:556px;top:492px;width:210px;height:130px"><img src="./micron.svg"></div>
+  <div class="L chip" id="b_ts" style="left:786px;top:500px;width:210px;height:130px"><img src="./tsmc.svg"></div>
+  <div class="L c trail g2" id="b_h2" style="top:1120px;font-size:250px">$26B</div>
+  <div class="L c trail g1" id="b_h1" style="top:1120px;font-size:250px">$26B</div>
+  <div class="L c trail" id="b_h" style="top:1120px;font-size:250px">$26B</div>
+</div>
+<div class="grain"></div>
+</div>
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+const M = Motion.film({ fps: 24, duration: 188 / 24, width: 1080, height: 1920, clock: 'smooth' });
+M.show('#m5', 0, 88); M.show('#m6', 88, 188);
+const pop = (id, at, o = {}) => M.enter(id, { at, frames: o.frames || 9, ease: 'softLand', from: Object.assign({ y: 36, scale: .97, opacity: 0 }, o.from || {}) });
+const bw = (id, at) => {
+  M.kf(id + ' .bk', 'scaleX', [[0, 0], [at - 4, 0], [at + 4, 1, 'softLand']]);
+  M.kf(id + ' .bk', 'opacity', [[0, .95], [at + 6, .95], [at + 16, .32]]);
+  M.kf(id + ' .tx', 'opacity', [[0, 0], [at, 0], [at + 6, 1, 'softLand']]);
+  M.kf(id + ' .tx', 'y', [[0, 12], [at, 12], [at + 7, 0, 'softLand']]);
+};
+/* M5: card already settling on f0; $41M counts on "$41" (f15) with a hairline bar; on "$17" (f72) the Azure bar whips across */
+pop('#a_card', 0, { frames: 11 }); M.count('#a_n1', { at: 15, from: 0, to: 41, frames: 12, format: v => '$' + Math.round(v) + 'M' });
+M.kf('#a_bar1', 'opacity', [[0, 0], [15, 0], [19, 1]]);
+M.kf('#a_row2', 'opacity', [[0, 0], [66, 0], [71, 1, 'softLand']]);
+M.kf('#a_bar2', 'scaleX', [[0, 0], [72, 0], [81, 1, 'whip']]);
+M.count('#a_n2', { at: 72, from: 0, to: 17.0, frames: 13, format: v => '$' + v.toFixed(1) + 'B' });
+M.kf('#a_card', 'y', [[11, 0], [88, -14, 'cruise']]);
+/* M6: each official logo lands on its spoken name; the "four more" land in an uneven burst; $26B slams on "$26" (f76+88) */
+const B = 88;
+pop('#b_nv', B + 0, { from: { y: 46, rotation: -2 } }); pop('#b_go', B + 13, { from: { y: 40, rotation: 1.5 } }); pop('#b_ms', B + 25, { from: { y: 44, rotation: -1 } });
+pop('#b_amd', B + 43, { frames: 8 }); pop('#b_bc', B + 46, { frames: 8 }); pop('#b_mi', B + 48, { frames: 8 }); pop('#b_ts', B + 52, { frames: 8 });
+[['#b_h', 0], ['#b_h1', 1], ['#b_h2', 3]].forEach(([id, lag]) => M.kf(id, 'x', [[0, 820], [B + 74 + lag, 820], [B + 83 + lag * 2, -lag * 24, 'snapSettle'], [188, -40 - lag * 30, 'cruise']]));
+M.kf('#pl0', 'scale', [[0, 1.08], [88, 1.14, 'cruise']]);
+M.kf('#pl1', 'scale', [[88, 1.14], [188, 1.08, 'cruise']]);
+window.__ready = Motion.loaded();
+</script></body></html>

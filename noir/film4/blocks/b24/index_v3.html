@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Film 4 · 0-25 s</title>
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+/* FILM 4 · first 25 s. The AGI-Money template language the owner liked (frames_v4 F3/F4/F5b/F6/F7), HUMBL colours:
+   cool paper, ink type, ONE accent Azure, halftone prints of real photos, official logos, UI cards, grey-block words.
+   Every scene = named layers; every layer animated per frame (motionmaxxing runtime, seek-safe). */
+@font-face { font-family: H; src: url("./texgyreheros-bold.otf"); font-weight: 700; }
+@font-face { font-family: S; src: url("./InstrumentSerif-Italic.ttf"); font-style: italic; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F3F4F6; }
+#main { position: absolute; inset: 0; overflow: hidden; }
+.sc { position: absolute; inset: 0; overflow: hidden; }
+.paper { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #FBFCFD 0%, #F3F4F6 55%, #E6E9EE 100%); }
+.inkbg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #151A26 0%, #0A0C12 60%, #06070B 100%); }
+.L { position: absolute; }
+.c { left: 0; right: 0; text-align: center; }
+.sans { font-family: H; font-weight: 700; letter-spacing: -.035em; color: #0B0D12; }
+.serif { font-family: S; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: #0B0D12; }
+.az { color: #2E86FF; }
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 22px; letter-spacing: .08em; color: #5A6170; text-transform: uppercase; }
+.bw { position: relative; display: inline-block; padding: .02em .14em; margin: 0 .04em; }
+.bw .bk { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(182,188,198,.95), rgba(232,235,240,.25)); transform-origin: 0 50%; }
+.bw .tx { position: relative; display: inline-block; }
+.tile img, img.tile { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.card { background: #fff; border-radius: 18px; box-shadow: 0 30px 60px rgba(10,20,40,.16), 0 0 0 1px rgba(10,20,40,.06); }
+.lcard { background: #fff; box-shadow: 0 20px 40px rgba(10,20,40,.12); display: flex; align-items: center; padding: 0 50px; gap: 40px; }
+.tag { font-family: Consolas, monospace; font-size: 24px; letter-spacing: .08em; color: #0B0D12; text-transform: uppercase; }
+.tag b { display: inline-block; background: #0B0D12; color: #fff; padding: 4px 10px; margin-bottom: 8px; }
+.trail { font-family: H; font-weight: 700; letter-spacing: -.06em; color: #2E86FF; white-space: nowrap; }
+.g1 { color: rgba(46,134,255,.34); } .g2 { color: rgba(46,134,255,.16); }
+.chk { width: 44px; height: 44px; border-radius: 10px; border: 3px solid #C9CED8; position: relative; flex: none; }
+.chk i { position: absolute; inset: -3px; border-radius: 10px; background: #2E86FF; color: #fff; font-family: H; font-style: normal; font-size: 30px; display: flex; align-items: center; justify-content: center; }
+.row { display: flex; align-items: center; gap: 26px; padding: 26px 34px; border-top: 1px solid #E6E9EE; }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+</style></head>
+<body><div id="main">
+
+<!-- S1 0-74 · "A company that took in $4.6 billion last year" -->
+<div class="sc" id="s1"><div class="paper"></div>
+  <div class="L tile" id="s1_print" style="left:150px;top:230px;width:780px;height:440px;background:#fff;padding:14px;box-shadow:0 26px 50px rgba(10,20,40,.2);transform:rotate(-2deg)"><img src="./table_ht.png"></div>
+  <div class="L card" id="s1_card" style="left:190px;right:190px;top:1110px;padding:34px 44px"><div class="serif az" id="s1_num" style="font-size:150px;line-height:1.05">$4.6B</div></div>
+</div>
+
+<!-- S2 74-148 · "has signed up for $900 billion of computing." · the small card shrinks; the big card dwarfs it -->
+<div class="sc" id="s2"><div class="paper"></div>
+  <div class="L tile" id="s2_t1" style="left:0;top:150px;width:520px;height:292px"><img src="./rainier_ht.png"></div>
+  <div class="L tile" id="s2_t2" style="right:0;top:1500px;width:520px;height:292px"><img src="./gdc_ht.png"></div>
+  <div class="L card" id="s2_small" style="left:660px;top:250px;width:300px;padding:18px 24px"><div class="serif az" style="font-size:66px;line-height:1">$4.6B</div></div>
+  <div class="L card" id="s2_big" style="left:70px;right:70px;top:1090px;padding:44px 50px"><div class="serif az" id="s2_num" style="font-size:150px;line-height:1.1;white-space:nowrap">$900.9B</div></div>
+</div>
+
+<!-- S3 148-174 · "Nobody could say why." (F3) -->
+<div class="sc" id="s3"><div class="paper"></div>
+  <div class="L tile" id="s3_a" style="left:0;top:120px;width:420px;height:236px"><img src="./gdc_ht.png"></div>
+  <div class="L tile" id="s3_b" style="right:0;bottom:220px;width:460px;height:258px"><img src="./rainier_ht.png"></div>
+</div>
+
+<!-- S4 174-226 · "This week it priced at over a trillion dollars." (F4) -->
+<div class="sc" id="s4"><div class="paper"></div>
+  <div class="L" id="s4_g1" style="left:60px;top:200px;width:470px;height:300px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(10,20,40,.08)"><img src="./wordmark-dark.svg" style="width:78%"></div>
+  <div class="L tile" id="s4_g2" style="left:550px;top:200px;width:470px;height:300px"><img src="./table_ht.png"></div>
+  <div class="L" id="s4_g3" style="left:60px;top:520px;width:470px;height:300px;overflow:hidden;background:#fff"><img src="./release.png" style="width:160%;margin:-8% 0 0 -12%"></div>
+  <div class="L tile" id="s4_g4" style="left:550px;top:520px;width:470px;height:300px"><img src="./rainier_ht.png"></div>
+  <div class="L c trail g2" id="s4_h2" style="top:1080px;font-size:300px">$1T+</div>
+  <div class="L c trail g1" id="s4_h1" style="top:1080px;font-size:300px">$1T+</div>
+  <div class="L c trail" id="s4_h" style="top:1080px;font-size:300px">$1T+</div>
+</div>
+
+<!-- S5 226-252 · "Meet Dario Amodei." (F5b) -->
+<div class="sc" id="s5"><div class="paper"></div>
+  <div class="L" id="s5_cut" style="left:-60px;top:170px;width:1200px;-webkit-mask-image:linear-gradient(#000 78%,transparent)"><img src="./dario_ht3.png" style="width:100%;display:block"></div>
+  <div class="L" id="s5_mark" style="right:70px;bottom:170px;width:90px"><img src="./anthropic_mark.svg" style="width:100%;filter:invert(1)"></div>
+</div>
+
+<!-- S6 252-320 · "He did not pick one cloud. He signed with all three." (F6) -->
+<div class="sc" id="s6"><div class="paper"></div>
+  <div class="L" id="s6_card" style="left:90px;right:90px;top:330px"><div class="card" style="overflow:hidden"><div style="padding:30px 34px" class="mono">Choose a cloud provider</div>
+    <div class="row"><div class="chk"><i id="k1">✓</i></div><img src="./Amazon_logo.svg" style="height:52px"><span class="sans" style="font-size:34px;margin-left:auto">AWS</span></div>
+    <div class="row"><div class="chk"><i id="k2">✓</i></div><img src="./Google_2015_logo.svg" style="height:52px"><span class="sans" style="font-size:34px;margin-left:auto">Google Cloud</span></div>
+    <div class="row"><div class="chk"><i id="k3">✓</i></div><img src="./microsoft.svg" style="height:46px"><span class="sans" style="font-size:34px;margin-left:auto">Azure</span></div></div></div>
+  <div class="L" id="s6_cur" style="left:0;top:0"><svg width="54" height="70" viewBox="0 0 24 30"><path d="M2 2 L2 24 L8 18 L12 28 L16 26 L12 17 L20 17 Z" fill="#0B0D12" stroke="#fff" stroke-width="1.5"/></svg></div>
+</div>
+
+<!-- S7 320-422 · "$110B Amazon · $121B Google · $47B Microsoft" (F7) -->
+<div class="sc" id="s7"><div class="paper"></div>
+  <div class="L lcard" id="s7_a" style="left:90px;right:90px;top:200px;height:280px"><div style="width:300px;display:flex;justify-content:center"><img src="./Amazon_logo.svg" style="height:80px"></div><div><div class="serif az" id="n_a" style="font-size:130px;line-height:1">$110B</div></div></div>
+  <div class="L lcard" id="s7_g" style="left:90px;right:90px;top:510px;height:280px"><div style="width:300px;display:flex;justify-content:center"><img src="./Google_2015_logo.svg" style="height:76px"></div><div><div class="serif az" id="n_g" style="font-size:130px;line-height:1">$121B</div></div></div>
+  <div class="L lcard" id="s7_m" style="left:90px;right:90px;top:1090px;height:280px"><div style="width:300px;display:flex;justify-content:center"><img src="./microsoft.svg" style="height:66px"></div><div><div class="serif az" id="n_m" style="font-size:130px;line-height:1">$47B</div></div></div>
+</div>
+
+<!-- S8 422-528 · "Ten gigawatts of power, held into the 2030s, by a five year old company." -->
+<div class="sc" id="s8"><div class="paper"></div>
+  <div class="L lcard" id="s8_a" style="left:90px;right:90px;top:300px;height:220px"><div style="width:300px;display:flex;justify-content:center"><img src="./Amazon_logo.svg" style="height:70px"></div><div><div class="serif" style="font-size:96px;line-height:1">up to 5 GW</div></div></div>
+  <div class="L lcard" id="s8_b" style="left:90px;right:90px;top:550px;height:220px"><div style="width:300px;display:flex;justify-content:center"><img src="./Google_2015_logo.svg" style="height:62px"></div><div><div class="serif" style="font-size:96px;line-height:1">up to 5 GW</div></div></div>
+  <div class="L c" id="s8_tot" style="top:1090px"><span class="serif az" style="font-size:210px;line-height:1">10 GW</span></div>
+</div>
+
+<!-- S9 528-571 · "Nobody understood what it was all for." -->
+<div class="sc" id="s9"><div class="paper"></div>
+  <div class="L tile" id="s9_m" style="left:140px;top:300px;width:800px;height:622px;background:#fff;padding:14px;box-shadow:0 26px 50px rgba(10,20,40,.2);transform:rotate(1.5deg)"><img src="./meters_ht.png"></div>
+</div>
+
+<!-- S10 571-600 · "Then the reason arrived." · the one ink beat (the turn) -->
+<div class="sc" id="s10"><div class="inkbg"></div>
+</div>
+
+<div class="grain"></div>
+</div>
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+const ANCH=[[0,0],[4,5],[8,9],[14,14],[18,18],[31,31],[40,40],[48,48],[65,64],[74,72],[86,78],[91,83],[95,87],[99,91],[112,103],[125,116],[139,131],[150,154],[153,157],[159,163],[164,167],[176,191],[178,193],[186,200],[188,204],[192,208],[197,212],[201,216],[205,219],[209,225],[228,253],[230,257],[245,276],[253,285],[257,289],[260,291],[264,295],[267,300],[273,305],[282,321],[283,323],[288,328],[292,333],[298,338],[323,361],[323,369],[332,381],[337,387],[353,411],[371,422],[376,436],[387,448],[396,461],[411,474],[425,496],[429,507],[442,520],[449,527],[457,536],[471,549],[477,554],[479,557],[499,576],[504,580],[507,584],[512,588],[515,591],[518,594],[530,617],[535,624],[546,635],[551,639],[552,640],[555,643],[560,648],[571,671],[580,678],[582,684],[588,691],[602,724],[611,732],[614,736],[619,740],[624,746],[639,768],[642,769],[646,773],[661,784],[670,796],[674,800],[677,803],[683,824],[687,824],[692,829],[698,836],[706,843],[716,853],[725,862],[735,881],[737,882],[744,890],[750,895],[756,901],[762,908],[773,918],[778,924],[783,928],[787,932],[803,958],[807,960],[815,969],[820,973],[830,983],[837,992],[851,1004],[870,1023],[881,1030],[893,1042],[905,1052],[916,1064],[927,1083],[930,1086],[935,1091],[946,1102],[959,1113],[962,1121],[963,1128],[975,1134],[983,1141],[993,1151],[999,1158],[1006,1164],[1012,1170],[1019,1177],[1030,1187],[1037,1195],[1043,1200],[1058,1223],[1060,1226],[1067,1233],[1070,1236],[1075,1240],[1080,1245],[1091,1261],[1093,1263],[1096,1266],[1101,1271],[1111,1289],[1114,1293],[1121,1300],[1127,1307],[1131,1310],[1138,1317],[1143,1322],[1147,1326],[1158,1345],[1161,1352],[1171,1365],[1171,1365],[1179,1374],[1197,1392],[1209,1404],[1214,1408],[1217,1411],[1228,1427],[1231,1428],[1236,1432],[1241,1438],[1245,1441],[1255,1451],[1261,1458],[1269,1465],[1276,1471],[1285,1494],[1286,1494],[1291,1500],[1296,1506],[1302,1512],[1311,1521],[1323,1548],[1327,1554],[1328,1554],[1330,1556],[1335,1560],[1339,1565],[1344,1570],[1353,1595],[1359,1608],[1365,1620],[1376,1637],[1377,1638],[1383,1645],[1391,1652],[1402,1663],[1406,1668],[1410,1671],[1423,1684],[1433,1695],[1446,1707],[1449,1710],[1459,1728],[1460,1730],[1465,1736],[1474,1744],[1478,1749],[1481,1752],[1488,1759],[1494,1764],[1500,1770],[1505,1776],[1508,1779],[1515,1789],[1522,1793]];
+const F=t=>{let a=ANCH[0],b=ANCH[ANCH.length-1];for(let i=0;i<ANCH.length-1;i++){if(ANCH[i][0]<=t&&ANCH[i+1][0]>=t){a=ANCH[i];b=ANCH[i+1];break}}if(t>b[0])return Math.round(b[1]+(t-b[0]));if(b[0]===a[0])return a[1];return Math.round(a[1]+(t-a[0])*(b[1]-a[1])/(b[0]-a[0]));};
+const END=F(600);
+const M = Motion.film({ fps: 24, duration: END / 24, width: 1080, height: 1920, clock: 'smooth' });
+const SC = [0, 74, 148, 174, 226, 252, 320, 422, 528, 571, 600].map(F);
+for (let i = 1; i <= 10; i++) M.show('#s' + i, SC[i - 1], SC[i]);
+const pop = (id, at, o = {}) => M.enter(id, { at, frames: o.frames || 9, ease: 'softLand', from: Object.assign({ y: 40, scale: .97, opacity: 0 }, o.from || {}) });
+const bw = (id, at) => {
+  M.kf(id + ' .bk', 'scaleX', [[F(0), 0], [at - 4, 0], [at + 1, 1, 'softLand']]);
+  M.kf(id + ' .bk', 'opacity', [[F(0), .95], [at + 4, .95], [at + 14, .32]]);
+  M.kf(id + ' .tx', 'opacity', [[F(0), 0], [at - 1, 0], [at + 5, 1, 'softLand']]);
+  M.kf(id + ' .tx', 'y', [[F(0), 12], [at - 1, 12], [at + 6, 0, 'softLand']]);
+};
+const drift = (id, a, b, from = 1, to = 1.04) => M.kf(id, 'scale', [[a, from], [b, to, 'cruise']]);
+
+/* S1: the print is already settling on frame 0; words block in; the revenue card pops on "$4.6" (f22) and counts */
+M.kf('#s1_print', 'y', [[F(0), 30], [F(20), 0, 'softLand'], [F(74), -10, 'cruise']]);
+pop('#s1_card', F(20)); M.count('#s1_num', { at: F(22), from: 0, to: 4.6, frames: 14, format: v => '$' + v.toFixed(1) + 'B' });
+
+/* S2: the big card lands, the small $4.6B card is dwarfed beside it, the number counts to $900.9B on "$900" (f99) */
+pop('#s2_t1', F(74), { from: { x: -80, y: 0 } }); pop('#s2_t2', F(78), { from: { x: 80, y: 0 } });
+pop('#s2_small', F(75)); M.kf('#s2_small', 'scale', [[F(84), 1], [F(100), .72, 'softLand']]);
+pop('#s2_big', F(92), { from: { y: 80, scale: .9 } });
+M.count('#s2_num', { at: F(99), from: 0, to: 900.9, frames: 22, format: v => '$' + v.toFixed(1) + 'B' });
+
+/* S3 */
+pop('#s3_a', F(148), { from: { x: -60, y: -30 } }); pop('#s3_b', F(150), { from: { x: 60, y: 30 } });
+drift('#s3_b', F(150), F(174));
+/* S4: grid tiles pop 2 f apart, the giant Azure number slams in with ghosts on "trillion" (f205) */
+['#s4_g1', '#s4_g2', '#s4_g3', '#s4_g4'].forEach((id, i) => pop(id, F(174) + i * 2));
+[['#s4_h', 0], ['#s4_h1', 1], ['#s4_h2', 2]].forEach(([id, lag]) => M.kf(id, 'x', [[F(0), 900], [F(203) + lag, 900], [F(212) + lag * 2, -lag * 28, 'snapSettle'], [F(226), -50 - lag * 36, 'cruise']]));
+
+/* S5: the halftone print develops (scale + fade from grey), tag types on, name rises on "Dario" (f230) */
+M.enter('#s5_cut', { at: F(226), frames: 10, ease: 'softLand', from: { scale: 1.06, opacity: 0 } }); drift('#s5_cut', F(236), F(252), 1, 1.03);
+pop('#s5_mark', F(240), { from: { y: 0, scale: .8 } });
+/* S6: card rises, cursor parks then ticks each box on "all three" */
+pop('#s6_card', F(252), { frames: 10 });
+['#k1', '#k2', '#k3'].forEach((id, i) => M.kf(id, 'scale', [[F(0), 0], [F(289) + i * 4, 0], [F(293) + i * 4, 1, 'crashIn']]));
+M.kf('#s6_cur', 'x', [[F(252), 900], [F(270), 860, 'softLand'], [F(288), 150, 'whip'], [F(300), 150], [F(320), 170, 'cruise']]);
+M.kf('#s6_cur', 'y', [[F(252), 900], [F(270), 860, 'softLand'], [F(288), 470, 'whip'], [F(292), 470], [F(296), 560, 'softLand'], [F(300), 660, 'softLand'], [F(320), 680, 'cruise']]);
+
+/* S7: each logo card pops on its spoken figure and counts up */
+pop('#s7_a', F(320)); M.count('#n_a', { at: F(323), from: 0, to: 110, frames: 14, format: v => '$' + Math.round(v) + 'B' });
+pop('#s7_g', F(351)); M.count('#n_g', { at: F(353), from: 0, to: 121, frames: 14, format: v => '$' + Math.round(v) + 'B' });
+pop('#s7_m', F(385)); M.count('#n_m', { at: F(387), from: 0, to: 47, frames: 12, format: v => '$' + Math.round(v) + 'B' });
+
+/* S8 */
+pop('#s8_a', F(425)); pop('#s8_b', F(429)); pop('#s8_tot', F(440), { from: { y: 30, scale: 1.2 } });
+
+
+
+/* S9 */
+pop('#s9_m', F(528), { frames: 10 }); drift('#s9_m', F(538), F(571), 1, 1.03);
+/* S10 */
+
+
+window.__ready = Motion.loaded();
+</script></body></html>

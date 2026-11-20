@@ -1,0 +1,26 @@
+Script v3 (owner's new script, 19 Nov 2026) with minimal fact fixes, marked [fix]. Sources: FACTCHECK.md.
+
+A company that took in 4.6 billion dollars last year has signed up for 900 billion dollars of computing.   [fix: revenue, not earnings; most deals were signed in 2026, not "last year"]
+Nobody could say why.
+This week it priced at over a trillion dollars.
+Meet Dario Amodei.
+He did not pick one cloud. He signed with all three.
+110 billion with Amazon. 121 with Google. 47 with Microsoft.
+Ten gigawatts of power, held into the 2030s, by a five year old company.   [note: the filing gives up to 5 GW per deal for two deals; the reported total is higher]
+Nobody understood what it was all for.
+Then the reason arrived.
+Anthropic does not sell software. It sells thinking, metered by the token.
+A person asks one question and leaves.
+An agent runs for hours and bills the whole time.
+Revenue went from 41 million dollars in 2023 to 17 billion last quarter.
+By one investor's count, 55 cents of every enterprise dollar spent on AI models goes to Anthropic.   [fix: Menlo measures model/API spend, not all enterprise AI]
+Serving all of it takes chips. He booked them early.   [fix: "years early" overclaims; compute is booked 12-18 months ahead]
+Power stations are not bought during a blackout.
+This month the Nasdaq fell five and a half percent in a day.
+The press called this listing the test for AI.
+Orders came in six times over.
+Here is the part they leave out.
+Nvidia, Google, Microsoft and four more agreed to buy 26 billion dollars of the stock.
+The companies selling him the power are buying into the company burning it.   [fix: $26B is about 2.4 %, non-voting, so "buying the company" overstates]
+
+VO spec (owner): Eleven v3, Gloom, English, American, PRO_STUDIO effect; speed 1.2x; every pause tightened to 2 frames; stereo.

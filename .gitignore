@@ -1,0 +1,24 @@
+# footage, renders, audio, images: these live in Kino or on disk, never in git
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.psd
+# machine-specific
+media_files.json
+local-config*.json
+.env
+.env.*
+node_modules/
+.venv/
+.runtime/
+__pycache__/
+*.backup.tsx.txt

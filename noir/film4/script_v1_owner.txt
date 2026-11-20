@@ -1,0 +1,30 @@
+Owner's script v1, 19 Nov 2026 (as received, before fact check). 209 words, ~61 s.
+
+0:00 A company earning 4 billion dollars signed contracts for 895 billion dollars of computers.
+0:05 That company is Anthropic. This morning it listed at over a trillion dollars.
+0:10 Why it bought that power before it had the customers is the whole story.
+0:15 Meet Dario Amodei.
+0:17 He wrote the paper that proved AI keeps improving with scale.
+0:21 Then he walked out of OpenAI.
+0:23 Every other lab picked one cloud. He signed with all three.
+0:27 110 billion with Amazon. 111 billion with Google. 31 billion with Microsoft.
+0:32 Fourteen gigawatts of power. Locked for a decade. By a three year old company.
+0:37 Then the reason arrived.
+0:39 Revenue went from 41 million dollars in 2023 to 33 billion this year.
+0:43 Of every dollar businesses spend on AI models, 55 cents goes to Anthropic.
+0:47 The money is metered.
+0:49 An agent writing code runs for hours and bills every word.
+0:53 Serving that needs chips. He had already bought them.
+0:56 Two weeks ago the Nasdaq fell five and a half percent.
+0:59 Analysts called this listing the test of the AI bubble.
+1:02 It sold six times over.
+1:04 Here is the part they leave out.
+1:06 Nvidia, Google, Microsoft and Amazon bought 26 billion dollars of the stock.
+1:11 The people selling him the computers just bought the company buying them.
+
+Alternates for 0:10:
+- "Nobody could work out what it needed all that power for."
+- "The answer is in the contracts, and almost nobody read them."
+
+Reference treatment (from another Claude, for reference only): one recurring icon, an industrial electricity meter
+spinning; a power world (substations, pylons, transformers, busbars, cooling plant), not server racks.
