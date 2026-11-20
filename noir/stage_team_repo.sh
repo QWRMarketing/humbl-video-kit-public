@@ -23,7 +23,22 @@ for s in motionmaxxing docu-reel humbl-voice-videos anticipation-script-humbl-vo
   copy_tree "$SK/$s" "$OUT/skills/$s"
 done
 
-rm -rf "$OUT/skills/motionmaxxing/docs/media"   # upstream's demo videos (other brands' footage): not needed to run the skill
+copy_tree "C:/Users/Asus/tools/rea-video/skills/rea-video" "$OUT/skills/rea-video"   # video reverse-engineering skill (Apache-2.0)
+cp "C:/Users/Asus/tools/rea-video/LICENSE" "C:/Users/Asus/tools/rea-video/NOTICE" "$OUT/skills/rea-video/"
+rm -rf "$OUT/skills/motionmaxxing/docs/media"
+
+# 1b. taste layer (all MIT): text only, no demo media, no vendored node_modules
+RS="$SRC/research"
+copy_text() { # copy_text <src> <dst>: code and docs only
+  local s="$1" d="$2"; mkdir -p "$d"
+  ( cd "$s" && find . -type f \( -name "*.md" -o -name "*.json" -o -name "*.js" -o -name "*.mjs" -o -name "*.ts" -o -name "*.tsx" -o -name "*.py" -o -name "*.sh" -o -name "*.css" -o -name "*.html" -o -name "*.txt" -o -name "*.yml" -o -name "*.yaml" -o -name "*.glsl" -o -name "LICENSE*" \)       -not -path "*/node_modules/*" -not -path "*/.git/*" -not -path "*/vendor/*" -size -400k -print0 | xargs -0 cp --parents -t "$d" )
+}
+copy_text "$RS/taste-skill/skills/taste-skill" "$OUT/skills/design-taste-frontend"; cp "$RS/taste-skill/LICENSE" "$OUT/skills/design-taste-frontend/"
+copy_text "$RS/video-director/skills/video-director" "$OUT/skills/video-director"; cp "$RS/video-director/LICENSE" "$OUT/skills/video-director/"
+copy_tree "$SK/voice-and-captions" "$OUT/skills/voice-and-captions"
+rm -rf "$OUT/skills-optional"; mkdir -p "$OUT/skills-optional"
+copy_text "$RS/design-taste/skills" "$OUT/skills-optional/design-taste"; cp "$RS/design-taste/LICENSE" "$OUT/skills-optional/design-taste/"
+mkdir -p "$OUT/docs/research" && cp "$RS/DIGEST.md" "$RS/DIGEST2.md" "$OUT/docs/research/"   # upstream's demo videos (other brands' footage): not needed to run the skill
 
 # 2. render engine (Remotion project, templates, tools, CC0 kit). No footage, renders, previews or SFX audio.
 copy_tree "$SRC/engine" "$OUT/engine" --exclude=./public --exclude=./out --exclude=./kprev --exclude=./kit/sfx --exclude=./kino-render/out

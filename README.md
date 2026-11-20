@@ -18,6 +18,9 @@ Footage, renders and licensed audio are **not** in the repo (see "What you bring
 | `skills/` | full copies of the skills we use; copy them to `~/.claude/skills` |
 | `skills/motionmaxxing` | motion-graphics skill (upstream Apache-2.0) **with our house pack**: `house/humbl/GUARDRAILS.md` |
 | `skills/stock-picker`, `docu-reel`, `humbl-voice-videos`, `anticipation-script-humbl-voice` | our stock rules, the Metromedia/Edo engine skill, the humbl.voice video and script skills |
+| `skills/design-taste-frontend`, `video-director`, `skills-optional/design-taste` | the taste layer: anti-slop design rules, the style-frames-first workflow, 24 optional style skills |
+| `docs/REPOS.md`, `docs/research/`, `scripts/get_research_repos.ps1` | every outside repo we learned from, our digests of them, and a one-command downloader |
+| `skills/rea-video` | break a reference video down shot by shot (how it was made, captions, cut rhythm, audio) before we copy a look |
 | `skills/music-production`, `earshot`, `real-sound` | write music as notes, listen to and critique audio, build soundtracks from real recordings |
 | `engine/` | Remotion render engine, templates, tools (incl. the Kino to mp4 bridge, Artlist stock MCP), CC0 textures and icons |
 | `edo/` | the Edo reel machine: its skills, house guide, tooling (text only, no reels) |

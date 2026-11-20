@@ -49,6 +49,19 @@ earshot doctor --fetch                                                         #
 
 Keep about 12 GB free for sound banks and a short runtime path (Windows path limit).
 
+## 4b. Reference breakdowns with rea-video (optional)
+
+```powershell
+uv tool install "rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video" --python 3.12
+$env:PYTHONUTF8 = "1"                                   # needed on Windows: its help text is Chinese and crashes cp1252 consoles
+rea-video decompose ref.mp4 -o refs/rea/NAME --no-vlm --lang en --no-stems
+rea-video summary refs/rea/NAME/breakdown.json
+```
+
+It reports, shot by shot, how a video was made, plus caption timing and style, cut rhythm and audio. With no vision model
+configured (`--no-vlm`), Claude Code does the visual review itself (`rea-video review`, then `apply-review`; see the skill).
+Put what recurs into `docs/references/`, not the reference videos themselves. `--no-stems` skips the heavy audio separation.
+
 ## 5. Render a Kino project
 
 The bridge `engine/tools/kino-founded-render.mjs` cuts each `<Shot>` window into a clip. It needs single-line `<Shot .../>` elements,

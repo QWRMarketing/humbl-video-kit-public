@@ -96,6 +96,8 @@ account owner reject or approve it. When a rule and your taste disagree, follow 
 | Edo pack (4:3 case-file look) and its reel machine | `edo/`, `skills/docu-reel` |
 | Metromedia-style engine, templates, kit | `engine/`, `skills/docu-reel` |
 | music tools | `skills/music-production`, `skills/earshot`, `skills/real-sound` |
+| the repos our taste comes from, and how to use them | `docs/REPOS.md`, `docs/research/DIGEST.md`, `DIGEST2.md` |
+| breaking down a reference video before copying its look | `skills/rea-video` (setup in `TEAM_SETUP.md` 4b) |
 | research behind the stock rules | `study/research/` |
 
 ## 9. What a teammate must bring (not in this repo)
