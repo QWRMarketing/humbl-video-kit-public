@@ -14,13 +14,13 @@ a = s.index('const CFG = {'); b = s.index('};', a) + 2
 cfg = """const CFG = {   // Film 4, 1594-1694 f: "Nvidia, Google, Microsoft and four more agreed to buy $26 billion of the stock."
   frames: 100,
   ground: './aisle.jpg',
-  kind: 'cards', layout: 'above', split: 3,
+  kind: 'cards', layout: 'around', split: 3, slots: true,
   tiles: [
     { src: './nvidia.svg', at: 0 }, { src: './google.svg', at: 13 }, { src: './microsoft.svg', at: 25 },
     { src: './amd.svg', at: 43 }, { src: './broadcom.svg', at: 46 }, { src: './micron.svg', at: 48 }, { src: './tsmc.svg', at: 52 },
   ],
   hero: null, heroAt: 0,
-  figure: { at: 75, from: 0, to: 26, prefix: '$', suffix: 'B', decimals: 0 },
+  figure: { at: 75, to: 26, prefix: '$', suffix: 'B', decimals: 0 },
 };"""
 s = s[:a] + cfg + s[b:]
 s = s.replace('../../skills/motionmaxxing/runtime/', '../m56/runtime/')
