@@ -11,9 +11,9 @@ Read in this order, only what the task needs:
 |---|---|
 | `style-bible.md` | Always, once per session, before any stage. It is the measured spec: topic DNA, writing shape and voice, two pacing modes (case file vs investigation), footage mix, type devices, sound. |
 | `roles.md` | Before planning any stage: which worker (Claude, Kino, local models, the user) owns each task, and the Kino call budget (≤ 25 calls a reel). |
-| `kino-reference.md` | Before any Kino call: all 73 tools, the timeline-as-code model, recipes, limits, past failures on this machine. |
-| `kino-instructions.md` | Kino's own workflow guide (fetched 2026-11-06). Its rules win over ours for Kino specifics. |
-| `kino-tools.json` | Exact input schemas for every Kino tool. |
+| `kino-reference.md` | Before any Kino call: all 73 tools, the timeline-as-code model, recipes, limits, past failures. Not in the public repo: the team keeps it locally. |
+| `kino-instructions.md` | Kino's own workflow guide. Not in the public repo: fetch it with Kino's `getKinoInstructions` tool and save it here locally. Its rules win over ours for Kino specifics. |
+| `kino-tools.json` | Exact input schemas for every Kino tool. Not in the public repo: save Kino's live tool list here locally. |
 | `sources.md` | Before sourcing footage/photos: free stock, archives, Commons, film-clip and podcast routes, quality gates, roadblocks. |
 
 ## Environment facts (this machine)

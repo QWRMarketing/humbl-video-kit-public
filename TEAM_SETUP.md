@@ -11,7 +11,7 @@ project, an Artlist plan, and an Epidemic Sound licence for music.
 ## 1. Get the repo and install the skills
 
 ```powershell
-git clone https://github.com/QWRMarketing/humbl-video-kit; cd humbl-video-kit
+git clone https://github.com/QWRMarketing/humbl-video-kit-public humbl-video-kit; cd humbl-video-kit
 Copy-Item skills\* $HOME\.claude\skills -Recurse -Force      # overwrites same-named skills: back yours up first
 Copy-Item .mcp.json.example .mcp.json                         # Kino + Artlist MCP, no secrets inside
 ```

@@ -16,7 +16,7 @@ Who does what (`edo-shared/roles.md`):
 - **Claude** reviews stills against the style bible and fixes the reel's files (never `App.tsx` by hand).
 - **The user** watches the cut in Kino and leaves notes as Kino comments.
 
-Kino budget for this stage: about 6–8 calls (`edo-shared/kino-reference.md` §5). Every Kino call below can go through
+Kino budget for this stage: about 6–8 calls (`edo-shared/kino-reference.md` §5, kept locally, not in the public repo). Every Kino call below can go through
 the MCP tool or `python -I edo-shared/scripts/kino.py call <tool> '<json>'`. Count calls in LOG.md.
 
 ## Recipe

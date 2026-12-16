@@ -15,7 +15,7 @@ Faceless 4:3 explainer/investigation reels in the style of @edo.growth, made by 
 9. `edo-mix-master`: bed ride + hit levels (offline, measured), audio into Kino, export (watch the folder), master −14 LUFS.
 10. `edo-grade`: per-shot look check on the export; fixes as data (dim/grade) → rebuild.
 11. `edo-publish`: final QA gate, publish pack (caption, covers, credits), results log in `reels/RESULTS.md`.
-Shared ground truth: `edo-shared` (style-bible.md, roles.md, kino-reference.md, sources.md).
+Shared ground truth: `edo-shared` (style-bible.md, roles.md, kino-reference.md, sources.md; kino-reference.md is kept locally, not in the public repo).
 
 ## Where things are
 - `reels/<slug>/`: one folder per reel (STATE.json, LOG.md, 01-topic … 08-post). Create with

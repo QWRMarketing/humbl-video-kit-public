@@ -37,3 +37,13 @@ __pycache__/
 !engine/kit/**/*.jpg
 !engine/kit/**/*.png
 !templates/motion/demo/tiles/*.jpg
+
+# kept out of the public repo: other people's projects and reels, Kino's own files, private Insights data
+study/repos/
+study/edo/
+study/beats/
+edo/study/
+edo/.claude/skills/edo-shared/kino-instructions.md
+edo/.claude/skills/edo-shared/kino-tools.json
+edo/.claude/skills/edo-shared/kino-reference.md
+skills/anticipation-script-humbl-voice/references/humbl-voice-share-data.md
